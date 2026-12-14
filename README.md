@@ -1,0 +1,27 @@
+# DelivApp plugin marketplace
+
+The [DelivApp](https://delivapp.com) plugin for Claude: set up online ordering and delivery for a restaurant, then
+run it in conversation. See [plugins/delivapp](plugins/delivapp/README.md).
+
+## Install
+
+**Claude app (web or desktop):** Customize → Plugins → Add marketplace → `parshim/delivapp-claude-plugin`, then
+install **delivapp**.
+
+**Claude Code:**
+
+```
+/plugin marketplace add parshim/delivapp-claude-plugin
+/plugin install delivapp@delivapp
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `.claude-plugin/marketplace.json` | The marketplace: one plugin. |
+| `plugins/delivapp/.claude-plugin/plugin.json` | Plugin manifest. Bump `version` on every change. |
+| `plugins/delivapp/.mcp.json` | The DelivApp MCP servers (configuration, analytics). |
+| `plugins/delivapp/skills/` | Merchant workflows (menu, delivery, getting started…). |
+
+The MCP servers themselves are developed elsewhere. This repository holds only what a Claude user installs.

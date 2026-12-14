@@ -1,0 +1,10 @@
+{
+  "delivapp-config": {
+    "type": "http",
+    "url": "https://ai.delivapp.com/configurationmcp"
+  },
+  "delivapp-analytics": {
+    "type": "http",
+    "url": "https://ai.delivapp.com/analyticsmcp"
+  }
+}

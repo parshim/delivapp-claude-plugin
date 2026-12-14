@@ -1,0 +1,53 @@
+# DelivApp for Claude
+
+Set up online ordering and delivery for your restaurant, then run it, in a conversation with Claude.
+
+## What you can do
+
+- Build or update your menu: categories, dishes, prices, extras and pictures.
+- Set delivery zones, delivery fees, minimum order and delivery times.
+- Run promotions and coupons.
+- Ask about sales, orders and couriers.
+
+## Getting started
+
+1. Install the plugin.
+2. When Claude first uses DelivApp, it asks you to connect. Sign in with your DelivApp account, or choose
+   **Create a DelivApp account** on the sign-in page.
+3. Ask, in Hebrew or English. For example, "set up delivery to Herzliya for 25 ₪, minimum order 100 ₪".
+
+Claude confirms with you before it changes anything, and you can see each change in the DelivApp admin and its
+history.
+
+## Access
+
+What Claude may see and change is what your DelivApp user may: the same roles as in the admin. The account owner
+decides which users may connect an AI assistant.
+
+## Pictures
+
+To upload a picture from a file, Claude needs `ai.delivapp.com` allowed for code execution, in Claude's settings
+(Capabilities). On a Team or Enterprise plan, the organisation's admin sets it. Without it, upload pictures in the
+DelivApp admin.
+
+---
+
+# DelivApp ל-Claude
+
+הקימו הזמנות אונליין ומשלוחים למסעדה, ונהלו אותם בשיחה עם Claude.
+
+## מה אפשר לעשות
+
+- לבנות ולעדכן תפריט: קטגוריות, מנות, מחירים, תוספות ותמונות.
+- להגדיר אזורי משלוח, דמי משלוח, מינימום הזמנה וזמני משלוח.
+- להפעיל מבצעים וקופונים.
+- לשאול על מכירות, הזמנות ושליחים.
+
+## איך מתחילים
+
+1. מתקינים את התוסף.
+2. בפעם הראשונה ש-Claude פונה ל-DelivApp, הוא יבקש להתחבר. נכנסים עם חשבון DelivApp, או בוחרים
+   **Create a DelivApp account** בדף הכניסה.
+3. שואלים בעברית או באנגלית, למשל: "תגדיר משלוח להרצליה ב-25 ₪, מינימום הזמנה 100 ₪".
+
+Claude מאשר איתכם לפני כל שינוי, וכל שינוי מופיע בממשק הניהול של DelivApp ובהיסטוריה שלו.

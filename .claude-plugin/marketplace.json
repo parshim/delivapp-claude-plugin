@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "delivapp",
+  "description": "DelivApp for Claude: set up online ordering and delivery for your restaurant, then run it in conversation.",
+  "owner": {
+    "name": "DelivApp"
+  },
+  "plugins": [
+    {
+      "name": "delivapp",
+      "description": "Set up and run online ordering and delivery with DelivApp: menu, delivery zones and fees, payments, promotions and sales reports. Hebrew and English.",
+      "author": {
+        "name": "DelivApp"
+      },
+      "source": "./plugins/delivapp",
+      "category": "productivity",
+      "homepage": "https://delivapp.com"
+    }
+  ]
+}
