@@ -1,0 +1,31 @@
+DelivApp Plugin License
+
+Copyright (c) 2026 DelivApp. All rights reserved.
+
+This repository and everything in it (the "Plugin") is made available, not sold, and is not open source.
+
+1. Who may use it. You may install and use the Plugin only if you, or the business you act for, hold a DelivApp
+   account in good standing ("a DelivApp customer"), and only to work with that DelivApp account through an AI
+   assistant.
+
+2. What you may do. A DelivApp customer may install the Plugin, use it, and change it for their own internal use
+   with their own DelivApp account.
+
+3. What you may not do. You may not:
+   a. use the Plugin, or any part of it, without being a DelivApp customer;
+   b. use it with any service other than DelivApp, or to build or improve a service that competes with DelivApp;
+   c. copy, publish, distribute, sublicense, sell or rent the Plugin or a changed version of it, except by pointing
+      to this repository;
+   d. remove or change this license or any copyright notice.
+
+4. DelivApp terms. Your use of DelivApp through the Plugin is governed by the DelivApp terms of service and
+   privacy policy that apply to your account.
+
+5. Ending. Your rights under this license end automatically when you stop being a DelivApp customer, or if you
+   break this license. You must then stop using the Plugin and remove it.
+
+6. No warranty. The Plugin is provided "as is", without warranty of any kind, express or implied. To the extent the
+   law allows, DelivApp is not liable for any damage arising from the use of the Plugin. An AI assistant may make
+   mistakes: check the changes it makes to your account.
+
+All rights not expressly granted here are reserved by DelivApp.
