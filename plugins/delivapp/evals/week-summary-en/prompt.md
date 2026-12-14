@@ -1,0 +1,11 @@
+---
+name: week-summary-en
+description: Weekly summary in English, compared with the week before
+tags: ["smoke", "en"]
+runs: 2
+max_turns: 15
+timeout_seconds: 600
+allowed_tools: ["Skill", "mcp__plugin_delivapp_delivapp-analytics__*"]
+---
+
+How was last week?
