@@ -1,0 +1,17 @@
+{
+  "input": {
+    "metrics": [
+      "delivery.avg_seconds",
+      "delivery.count"
+    ],
+    "period": "last_week",
+    "dimensions": [
+      "logistics.date"
+    ],
+    "timeGrain": "day"
+  },
+  "output": "{\"period\":{\"from\":\"2026-12-06\",\"to\":\"2026-12-12\",\"days\":7},\"columns\":[{\"key\":\"logistics.date\",\"kind\":\"dimension\",\"grain\":\"day\"},{\"key\":\"delivery.avg_seconds\",\"kind\":\"metric\",\"format\":\"seconds\"},{\"key\":\"delivery.count\",\"kind\":\"metric\",\"format\":\"integer\"}],\"rows\":[[\"2026-12-06\",2010,50],[\"2026-12-07\",2050,48],[\"2026-12-08\",2030,50],[\"2026-12-09\",2060,52],[\"2026-12-10\",2080,62],[\"2026-12-11\",2020,66],[\"2026-12-12\",2030,52]],\"rowCount\":7,\"truncated\":false,\"currency\":\"ILS\",\"totals\":{\"delivery.avg_seconds\":2040,\"delivery.count\":380},\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":146}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T09:35:38.827Z",
+  "model": null
+}

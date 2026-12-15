@@ -1,0 +1,18 @@
+{
+  "input": {
+    "metrics": [
+      "delivery.avg_seconds",
+      "delivery.count",
+      "logistics.on_time_rate"
+    ],
+    "period": "last_week",
+    "dimensions": [
+      "logistics.date"
+    ],
+    "timeGrain": "day"
+  },
+  "output": "{\"error\":\"mixed_entities\",\"message\":\"Metrics come from more than one entity: delivery (delivery.avg_seconds, delivery.count), logistics (logistics.on_time_rate). Split the query by entity.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T09:35:20.720Z",
+  "model": null
+}

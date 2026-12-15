@@ -1,0 +1,18 @@
+{
+  "input": {
+    "metrics": [
+      "revenue.total",
+      "orders.active_count"
+    ],
+    "dimensions": [
+      "depot"
+    ],
+    "from": "2026-11-15",
+    "to": "2026-12-12",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"period\":{\"from\":\"2026-11-15\",\"to\":\"2026-12-12\",\"days\":28},\"columns\":[{\"key\":\"depot\",\"kind\":\"dimension\"},{\"key\":\"depot.id\",\"kind\":\"dimension\"},{\"key\":\"revenue.total\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"orders.active_count\",\"kind\":\"metric\",\"format\":\"integer\"}],\"rows\":[[\"Shuk Grill Tel Aviv\",\"d-center\",116255.40,1264],[\"Shuk Grill Haifa\",\"d-north\",77503.60,843]],\"rowCount\":2,\"truncated\":false,\"currency\":\"ILS\",\"totals\":{\"revenue.total\":193759.00,\"orders.active_count\":2107},\"comparison\":{\"from\":\"2026-10-18\",\"to\":\"2026-11-14\",\"rows\":[[\"Shuk Grill Tel Aviv\",\"d-center\",112878.57,1224],[\"Shuk Grill Haifa\",\"d-north\",75252.38,816]],\"totals\":{\"revenue.total\":188130.95,\"orders.active_count\":2040},\"delta\":{\"revenue.total\":5628.05,\"orders.active_count\":67},\"deltaPct\":{\"revenue.total\":2.99,\"orders.active_count\":3.28}},\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":137}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T09:38:52.001Z",
+  "model": null
+}

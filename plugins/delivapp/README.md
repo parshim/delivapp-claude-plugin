@@ -11,7 +11,8 @@ Set up online ordering and delivery for your restaurant, then run it, in a conve
 
 ## Getting started
 
-1. Install the plugin.
+1. Install the plugin. In the Claude app: Customize → Plugins → Add marketplace → `parshim/delivapp-claude-plugin`.
+   In Claude Code: `/plugin install delivapp --marketplace parshim/delivapp-claude-plugin`.
 2. When Claude first uses DelivApp, it asks you to connect. Sign in with your DelivApp account, or choose
    **Create a DelivApp account** on the sign-in page.
 3. Ask, in Hebrew or English. For example, "set up delivery to Herzliya for 25 ₪, minimum order 100 ₪".

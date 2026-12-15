@@ -1,0 +1,19 @@
+{
+  "input": {
+    "metrics": [
+      "money.payout",
+      "money.own_deliveries",
+      "money.cost_per_delivery",
+      "money.cost_per_shift_hour",
+      "money.external_cost",
+      "money.external_deliveries",
+      "money.shifts"
+    ],
+    "from": "2026-11-29",
+    "to": "2026-12-05"
+  },
+  "output": "{\"period\":{\"from\":\"2026-11-29\",\"to\":\"2026-12-05\",\"days\":7},\"columns\":[{\"key\":\"money.payout\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.own_deliveries\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"money.cost_per_delivery\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.cost_per_shift_hour\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.external_cost\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.external_deliveries\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"money.shifts\",\"kind\":\"metric\",\"format\":\"integer\"}],\"rows\":[[13410.00,421,31.85,45.00,1320.00,34,74]],\"rowCount\":1,\"truncated\":false,\"currency\":\"ILS\",\"dataAsOf\":\"2026-12-15T07:40:00Z\",\"elapsedMs\":127}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T09:34:03.569Z",
+  "model": null
+}

@@ -1,0 +1,20 @@
+{
+  "input": {
+    "metrics": [
+      "revenue.total",
+      "orders.active_count",
+      "orders.avg_value",
+      "orders.cancel_rate"
+    ],
+    "dimensions": [
+      "order.date"
+    ],
+    "timeGrain": "week",
+    "from": "2026-09-13",
+    "to": "2026-12-12"
+  },
+  "output": "{\"period\":{\"from\":\"2026-09-13\",\"to\":\"2026-12-12\",\"days\":91},\"columns\":[{\"key\":\"order.date\",\"kind\":\"dimension\",\"grain\":\"week\"},{\"key\":\"revenue.total\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"orders.active_count\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"orders.avg_value\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"orders.cancel_rate\",\"kind\":\"metric\",\"format\":\"percent\"}],\"rows\":[[\"2026-09-13\",44700.20,488,91.60,4.2],[\"2026-09-20\",45612.80,497,91.78,3.9],[\"2026-09-27\",46180.40,503,91.81,4.6],[\"2026-10-04\",43950.60,479,91.75,4.8],[\"2026-10-11\",47088.20,512,91.97,4.1],[\"2026-10-18\",48190.50,526,91.62,4.4],[\"2026-10-25\",48570.00,531,91.48,3.7],[\"2026-11-01\",47340.30,518,91.39,4.5],[\"2026-11-08\",47780.60,521,91.70,4.0],[\"2026-11-15\",47720.90,520,91.78,3.6],[\"2026-11-22\",48047.10,522,92.04,4.3],[\"2026-11-29\",46900.00,512,91.60,4.4],[\"2026-12-06\",49812.30,541,92.08,3.8]],\"rowCount\":13,\"truncated\":false,\"currency\":\"ILS\",\"totals\":{\"revenue.total\":611893.90,\"orders.active_count\":6670,\"orders.avg_value\":91.74,\"orders.cancel_rate\":4.2},\"dataAsOf\":\"2026-12-15T07:40:00Z\",\"elapsedMs\":204}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T09:37:04.862Z",
+  "model": null
+}

@@ -1,0 +1,20 @@
+{
+  "input": {
+    "metrics": [
+      "products.revenue",
+      "products.items"
+    ],
+    "dimensions": [
+      "product.name"
+    ],
+    "from": "2026-12-06",
+    "to": "2026-12-12",
+    "sortBy": "products.revenue",
+    "sortDirection": "desc",
+    "limit": 5
+  },
+  "output": "{\"period\":{\"from\":\"2026-12-06\",\"to\":\"2026-12-12\",\"days\":7},\"columns\":[{\"key\":\"product.name\",\"kind\":\"dimension\"},{\"key\":\"product.name.id\",\"kind\":\"dimension\"},{\"key\":\"products.revenue\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"products.items\",\"kind\":\"metric\",\"format\":\"integer\"}],\"rows\":[[\"שיפוד פרגית\",\"prd_1001\",16120.00,260],[\"שווארמה בפיתה\",\"prd_1014\",10120.00,230],[\"סטייק אנטריקוט\",\"prd_1003\",9520.00,80],[\"קבב\",\"prd_1002\",8700.00,150],[\"פלאפל בפיתה\",\"prd_1016\",4760.00,170]],\"rowCount\":5,\"truncated\":true,\"currency\":\"ILS\",\"totals\":{\"products.revenue\":49812.30,\"products.items\":1480},\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":146}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T09:43:00.620Z",
+  "model": null
+}

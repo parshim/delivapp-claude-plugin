@@ -1,0 +1,24 @@
+{
+  "input": {
+    "metrics": [
+      "money.payout",
+      "money.payout_hourly",
+      "money.payout_delivery",
+      "money.payout_compensation",
+      "score.shift_hours",
+      "money.own_deliveries",
+      "money.cost_per_delivery",
+      "money.cost_per_shift_hour",
+      "money.deliveries_per_hour",
+      "money.external_cost",
+      "money.external_deliveries",
+      "money.shifts"
+    ],
+    "period": "last_week",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"error\":\"mixed_entities\",\"message\":\"Metrics come from more than one entity: money (money.payout, money.payout_hourly, money.payout_delivery, money.payout_compensation, money.own_deliveries, money.cost_per_delivery, money.cost_per_shift_hour, money.deliveries_per_hour, money.external_cost, money.external_deliveries, money.shifts), score (score.shift_hours). Split the query by entity.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T09:33:39.035Z",
+  "model": null
+}

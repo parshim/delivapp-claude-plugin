@@ -1,0 +1,20 @@
+{
+  "input": {
+    "metrics": [
+      "products.revenue",
+      "products.items"
+    ],
+    "dimensions": [
+      "product.name"
+    ],
+    "period": "this_month",
+    "sortBy": "products.revenue",
+    "sortDirection": "desc",
+    "limit": 10,
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"period\":{\"from\":\"2026-12-01\",\"to\":\"2026-12-15\",\"days\":15},\"columns\":[{\"key\":\"product.name\",\"kind\":\"dimension\"},{\"key\":\"product.name.id\",\"kind\":\"dimension\"},{\"key\":\"products.revenue\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"products.items\",\"kind\":\"metric\",\"format\":\"integer\"}],\"rows\":[[\"שיפוד פרגית\",\"prd-grill-01\",24680.00,407],[\"שווארמה בפיתה\",\"prd-pita-01\",19140.00,445],[\"סטייק אנטריקוט\",\"prd-grill-03\",15890.00,134],[\"קבב\",\"prd-grill-02\",12620.00,218],[\"פלאפל בפיתה\",\"prd-pita-02\",8596.00,307],[\"סלט ישראלי\",\"prd-salad-01\",5346.00,243],[\"חומוס\",\"prd-salad-02\",4654.00,179],[\"סביח\",\"prd-pita-03\",2784.00,87],[\"קולה\",\"prd-drink-01\",2470.00,247],[\"לימונדה\",\"prd-drink-02\",1358.00,97]],\"rowCount\":10,\"truncated\":false,\"currency\":\"ILS\",\"totals\":{\"products.revenue\":97538.00,\"products.items\":2364},\"comparison\":{\"from\":\"2026-11-16\",\"to\":\"2026-11-30\",\"rows\":[[\"שיפוד פרגית\",\"prd-grill-01\",22410.00,371],[\"שווארמה בפיתה\",\"prd-pita-01\",17620.00,409],[\"סטייק אנטריקוט\",\"prd-grill-03\",14580.00,123],[\"קבב\",\"prd-grill-02\",11730.00,203],[\"פלאפל בפיתה\",\"prd-pita-02\",8120.00,290],[\"סלט ישראלי\",\"prd-salad-01\",4890.00,222],[\"חומוס\",\"prd-salad-02\",4310.00,166],[\"סביח\",\"prd-pita-03\",2592.00,81],[\"קולה\",\"prd-drink-01\",2290.00,229],[\"לימונדה\",\"prd-drink-02\",1248.00,89]],\"totals\":{\"products.revenue\":90100.00,\"products.items\":2180},\"delta\":{\"products.revenue\":7438.00,\"products.items\":184},\"deltaPct\":{\"products.revenue\":8.26,\"products.items\":8.44}},\"dataAsOf\":\"2026-12-15T07:40:00Z\",\"elapsedMs\":212}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-15T09:42:19.660Z",
+  "model": null
+}
