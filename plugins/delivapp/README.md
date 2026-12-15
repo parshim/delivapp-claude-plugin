@@ -8,6 +8,7 @@ Set up online ordering and delivery for your restaurant, then run it, in a conve
 - Set delivery zones, delivery fees, minimum order and delivery times.
 - Run promotions and coupons.
 - Ask about sales, orders and couriers.
+- Build your restaurant's website: pages, the menu bar and the footer, photos, a contact form, and publish them.
 
 ## Getting started
 
@@ -24,6 +25,9 @@ history.
 
 What Claude may see and change is what your DelivApp user may: the same roles as in the admin. The account owner
 decides which users may connect an AI assistant.
+
+The website is edited by the account owner's role, with the access "AI: website" allowed for the user. Its Site
+Builder is switched on for the site by DelivApp (on a plan account, a plan that includes the website).
 
 ## Pictures
 
@@ -43,6 +47,7 @@ DelivApp admin.
 - להגדיר אזורי משלוח, דמי משלוח, מינימום הזמנה וזמני משלוח.
 - להפעיל מבצעים וקופונים.
 - לשאול על מכירות, הזמנות ושליחים.
+- לבנות את אתר המסעדה: עמודים, תפריט עליון ותחתית, תמונות וטופס יצירת קשר, ולפרסם אותם.
 
 ## איך מתחילים
 

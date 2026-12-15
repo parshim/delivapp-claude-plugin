@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "delivapp",
-      "description": "Set up and run online ordering and delivery with DelivApp: menu, delivery zones and fees, payments, promotions and sales reports. Hebrew and English.",
+      "description": "Set up and run online ordering and delivery with DelivApp: menu, delivery zones and fees, payments, promotions, your website and sales reports. Hebrew and English.",
       "author": {
         "name": "DelivApp"
       },

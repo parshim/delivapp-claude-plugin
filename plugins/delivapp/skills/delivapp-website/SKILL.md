@@ -1,0 +1,87 @@
+---
+name: delivapp-website
+description: Build or change the restaurant's own website with the DelivApp Site Builder: a home page, an "about" or "catering" page, a contact form, a custom header and footer, photos and videos, and publishing them. Use for "make me a website", "add an about page", "put our story and photos on the site", "add a contact form", "change the header", "publish the new page", "תבנה לי אתר", "תוסיף עמוד אודות", "תעלה את העמוד", "תשנה את התפריט העליון באתר".
+---
+
+# DelivApp: website
+
+The merchant's website is built from blocks (hero, text, photos, dishes from the menu, opening hours, a map, a
+form…) on pages, with a header and a footer. You build it with the `site_*` tools. Speak about "pages", "the top
+of the page", "the menu bar", "the form" — never block types or ids.
+
+## Before anything
+
+1. `site_list_domains`: the merchant's websites, each with its address (`origin`) and languages. One site: use it
+   and say which. Several: ask which. None: the Site Builder is not on for any of their sites. It is switched on
+   per site by DelivApp, and on a plan account it needs a plan that includes the website. Tell the merchant to
+   contact DelivApp support, and stop.
+2. `site_get`: what the site already has — pages, headers, footers, which are published, which is the home page.
+3. Read the building blocks and the content model once (`delivapp://site/blocks` and `delivapp://site/model`, or
+   `site_get_blocks` / `site_get_model`), then the full definition of each block type you are about to use.
+
+A refusal names its reason. Do not retry and do not look for another way:
+- `SCOPE_REQUIRED`: this connection may not touch the website. The account owner allows "AI: website" for the
+  user (in the admin, the user's access), and the merchant reconnects DelivApp.
+- `FORBIDDEN`: only the account owner's role (Supervisor) edits the website.
+- `SITE_BUILDER_DISABLED`: as in step 1.
+
+## Plan the page with the merchant
+
+Before building, agree on an outline in their words: the sections from top to bottom, what each says, which photos.
+Ask for what you cannot know: their story, the address and phone if not in DelivApp, the email that should get the
+form's messages, the photos.
+
+A good start for a restaurant's home page:
+1. A large photo with the name, one line, and an "Order now" button (`hero`).
+2. A short introduction (`intro` or `image-text`).
+3. Dishes from the menu (`products`, `featured-product` or `menu-categories`). They show the live menu, prices
+   included; do not copy dishes into text.
+4. Opening hours, address and map (`opening-hours`, `contact-info`, `map`), or the branches (`branches`).
+5. Reviews or questions (`testimonials`, `faq`), and a final order button (`order-cta` or `cta-banner`).
+
+Other pages are usually "About", "Catering / events" with a `form`, or "Contact".
+
+## Build
+
+- A new page: `site_save_item` with `kind`, `title`, `slug` (lower-case latin letters, digits and `-`, e.g.
+  `about`, `catering`) and `content`. Start every block from its `defaultProps` and change what the outline says.
+- An existing page: `site_get_item` for its blocks, then `site_edit_blocks` to add, change, move or remove some of
+  them. Do not resend a whole page to change one line.
+- **Texts in every language of the site** (`supported_locales`): `{"he": "…", "en": "…"}`. Hebrew stays Hebrew;
+  write the other languages from it, and show them to the merchant.
+- **Dishes and branches** come from the menu: take business, category and product ids from the configuration tools
+  (the menu pages). A single-restaurant site can leave `business` as `"auto"`.
+- **Links:** to another page of the site `{kind: "page", pageId}`, to the menu `{kind: "system", route: "menu"}`,
+  to call `{kind: "phone", value}`, to WhatsApp `{kind: "whatsapp", value}`.
+- **Photos and videos:** `site_media_upload_link`, then POST each file from your code sandbox, and put the returned
+  `media` into the block as is. A dish photo already in the menu may be reused by its address. Never a `data:`
+  address. If the upload is blocked, tell the merchant what the tool says (allow `ai.delivapp.com` for code
+  execution), use what photos you have, and go on.
+- **A form:** `notifyEmails` is the merchant's email; confirm it. Name the form (`name`) so its messages are
+  recognisable in the admin.
+- **Header and footer:** a page shows the site's standard ones unless told otherwise. A custom header is one menu
+  bar (`header-bar`) with the logo, the page links (`nav-menu`) and the order and cart buttons in its sides; a page
+  uses it through `settings.header = {mode: "custom", section_id}`. Both must be published.
+- A save refused with a list of problems saved nothing: fix each one at its path and save again. A refusal
+  `ITEM_CONFLICT` means someone changed the page meanwhile: read it again and redo the change on it.
+
+## Publish
+
+Everything above changes a draft. Visitors see a page only when it is published, and there is no preview.
+1. Describe the page as built, section by section, in the merchant's words, and ask to publish.
+2. `site_publish` with every item that has to go live together: a new page, its custom header, the page that links
+   to it.
+3. Give the address: `{origin}/{lang}/{slug}`, the home page at `{origin}/{lang}`. Ask the merchant to open it.
+
+- Taking a page off the site: `site_unpublish`; its draft stays and it can come back. Delete (`site_delete_items`)
+  only when they ask for it by name: it cannot be undone.
+- Changing a published page changes its draft only, until it is published again. Say so.
+- A new home page: `site_set_home`; the former home needs an address of its own (ask for it).
+
+## Rules
+
+- Confirm the outline before building and the result before publishing. Say "done" only for what you saved or
+  published.
+- The website has no change history: before replacing a published page's blocks, say what will be replaced.
+- Never invent facts about the business (awards, years, prices, kosher status, opening hours): ask, or take them
+  from DelivApp.
