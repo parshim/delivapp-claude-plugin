@@ -54,5 +54,7 @@ Shared zones of the account (set up centrally) appear in the same list. A branch
 
 ## Rules for every change
 
+- Before the first change, name the account you are working in (`config_whoami`, its `restaurant`). If the
+  merchant means another restaurant or account, use **delivapp-accounts**; never write with ids from another account.
 - Confirm before writing, and read back after. Say "done" only for what you read back.
 - Put the merchant's own words in `reason`.

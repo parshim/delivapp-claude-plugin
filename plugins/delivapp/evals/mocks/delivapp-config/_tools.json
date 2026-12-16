@@ -1,6 +1,14 @@
 {
   "tools": [
     {
+      "name": "config_whoami",
+      "description": "Call this first. Returns the current user, their roles, restaurant, default depot (if the account is single-depot), language, country, currency and the OAuth scopes granted to this session (null = unrestricted, roles decide). Use it to learn which scope keys (e.g. depotId) you can use in other config tools.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
       "name": "site_list_domains",
       "description": "The account's websites built with the Site Builder: app domains with the Site Builder switched on, each with its id (the domainId every other site_* tool takes), origin (the address), business_id (set for a single-restaurant site) and supported_locales (the languages its texts may have). Start here. A domain whose Site Builder is off is not listed: it is switched on by applicationDomain.detail.siteBuilder (config_write_value), which may need a plan with the Site Builder.",
       "inputSchema": {

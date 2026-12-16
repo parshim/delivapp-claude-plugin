@@ -59,6 +59,8 @@ with the rest of the menu.
 
 ## Rules for every change
 
+- Before the first change, name the account you are working in (`config_whoami`, its `restaurant`). If the
+  merchant means another restaurant or account, use **delivapp-accounts**; never write with ids from another account.
 - Confirm before writing, and read back after. Say "done" only for what you read back.
 - A create answer with `ignored` or `errors` is not done: fix it, and do not create the item again.
 - Put the merchant's own words in `reason`.

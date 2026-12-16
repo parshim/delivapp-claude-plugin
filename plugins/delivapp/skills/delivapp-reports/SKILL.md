@@ -11,7 +11,9 @@ This skill is about asking the right question and answering it usefully.
 
 ## Before the first query
 
-1. `analytics_whoami`: today's date, time zone and week start for this account.
+1. `analytics_whoami`: today's date, time zone and week start for this account. Its account is
+   `dataScope.restaurant`: say which account the numbers are for. Numbers of another account need
+   **delivapp-accounts** first.
 2. Read the catalogue once. The keys below are a starting point. If one is not in this account's catalogue, use the
    closest one that is, and never invent a key.
 3. Turn vague periods into exact ones: "last week" means the account's last full week, and "this month" means

@@ -85,6 +85,8 @@ Everything above changes a draft. Visitors see a page only when it is published,
 
 ## Rules
 
+- Before the first change, name the account you are working in (`config_whoami`, its `restaurant`). If the
+  merchant means another restaurant or account, use **delivapp-accounts**; never write with ids from another account.
 - Confirm the outline before building and the result before publishing. Say "done" only for what you saved or
   published.
 - The website has no change history: before replacing a published page's blocks, say what will be replaced.

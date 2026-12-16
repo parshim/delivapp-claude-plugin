@@ -21,7 +21,8 @@ not panel or parameter ids.
 
 ## 2. Find out where they are
 
-1. Call `config_whoami`: the account, the user, the roles, the depots (branches).
+1. Call `config_whoami`: the account, the user, the roles, the depots (branches). Say which account they are
+   connected to. A merchant with several accounts switches with **delivapp-accounts**.
 2. Read `delivapp://config/panels` once to know the screens available to this user.
 3. Pick the depot. With one depot, use it and say which. With several, ask which branch to set up first.
 
@@ -54,6 +55,8 @@ When everything is ✅, suggest a test order from the merchant's own site or app
 
 ## Rules for every change
 
+- Before the first change, name the account you are working in (`config_whoami`, its `restaurant`). If the
+  merchant means another restaurant or account, use **delivapp-accounts**; never write with ids from another account.
 - Before writing, show exactly what will change, in the merchant's words, and wait for a yes.
 - After writing, read the value or the item back. Say "done" only for what you read back.
 - A create answer with `ignored` or `errors` means it is not done: fix it as the answer says, and never create the

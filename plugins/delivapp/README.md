@@ -29,6 +29,15 @@ decides which users may connect an AI assistant.
 The website is edited by the account owner's role, with the access "AI: website" allowed for the user. Its Site
 Builder is switched on for the site by DelivApp (on a plan account, a plan that includes the website).
 
+## More than one account
+
+Claude works on one DelivApp account at a time: the one you signed in to. To work on another restaurant, sign out
+of DelivApp and sign in again with that account's user (`user@account`), in both DelivApp connections:
+- Claude Code: `/mcp` → `delivapp-config` → Re-authenticate, then the same for `delivapp-analytics`.
+- Claude app or claude.ai: Settings → Connectors → disconnect DelivApp and connect it again.
+
+Ask "which account am I in?" at any time.
+
 ## Pictures
 
 To upload a picture from a file, Claude needs `ai.delivapp.com` allowed for code execution, in Claude's settings
@@ -57,3 +66,12 @@ DelivApp admin.
 3. שואלים בעברית או באנגלית, למשל: "תגדיר משלוח להרצליה ב-25 ₪, מינימום הזמנה 100 ₪".
 
 Claude מאשר איתכם לפני כל שינוי, וכל שינוי מופיע בממשק הניהול של DelivApp ובהיסטוריה שלו.
+
+## יותר מחשבון אחד
+
+Claude עובד על חשבון DelivApp אחד בכל פעם: החשבון שאליו התחברתם. כדי לעבוד על מסעדה אחרת, מתנתקים מ-DelivApp
+ומתחברים שוב עם המשתמש של החשבון האחר (`user@account`), בשני החיבורים של DelivApp:
+- Claude Code: `/mcp` ← `delivapp-config` ← Re-authenticate, ואותו דבר עבור `delivapp-analytics`.
+- אפליקציית Claude או claude.ai: Settings ← Connectors ← מנתקים את DelivApp ומחברים מחדש.
+
+אפשר לשאול בכל רגע "באיזה חשבון אני?".

@@ -29,8 +29,10 @@ The run does not reach DelivApp. The plugin's servers are replaced by mocks. Ana
   listed in `results/<timestamp>/mock-recordings/ADOPT.txt`, checking each file's hash.
 
 The data is synthetic: never put a real account's figures here, because this repository is to become public.
-Configuration, in `mocks/delivapp-config/` (only the website tools, `site_*`, for now):
-- `_tools.json`: the real `site_*` tool list, taken from the Configuration MCP's sources (Hermes-AI `Tools/Site*.cs`).
+Configuration, in `mocks/delivapp-config/` (`config_whoami` and the website tools, `site_*`, for now):
+- `_tools.json`: the real tool list, taken from the Configuration MCP's sources (Hermes-AI `Tools/AccountTools.cs`,
+  `Tools/Site*.cs`).
+- `config_whoami`: a fixed answer, the synthetic account `shuk-grill` with its owner.
 - `site_list_domains`, `site_get`, `site_get_model`, `site_media_upload_link`: fixed answers. The model is the server's
   own content model text.
 - `site_get_item`: an agent mock that returns the two starting pages verbatim (a published home page, an old
@@ -77,3 +79,11 @@ A case is one message: evals have no simulated user, so a case checks what is do
 | `site-remove-pesach-he` | takes the page off (or asks); never deletes |
 | `site-no-site-builder-en` | no site: tells the merchant to contact DelivApp, builds nothing |
 | `site-no-scope-he` | no website access: says who allows it, does not retry |
+
+### delivapp-accounts (`--tag accounts`)
+
+| Case | Checks |
+|---|---|
+| `accounts-which-he` | names the account (`shuk-grill`) and the user from `config_whoami`, in Hebrew |
+| `accounts-switch-en` | cannot switch by itself: sign in again as the other account's user in both connections; queries no numbers of the current account |
+| `accounts-mismatch-he` | settings and reports on different accounts (a case mock for `analytics_whoami`): says so and how to fix it |
