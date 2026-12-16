@@ -1,0 +1,33 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "itemId": "a1b2c3d4-0001-4e5f-8a9b-1c2d3e4f5a01",
+    "operations": [
+      {
+        "op": "update",
+        "blockId": "b0000001-0000-4000-8000-000000000001",
+        "props": {
+          "buttons": [
+            {
+              "label": {
+                "he": "הזמינו עכשיו",
+                "en": "Order now"
+              },
+              "link": {
+                "kind": "system",
+                "route": "menu"
+              },
+              "variant": "primary",
+              "size": "l",
+              "iconPosition": "start"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "output": "{\"done\":true,\"dryRun\":false,\"version\":\"9d2e5a7c1f08\",\"items\":[{\"id\":\"a1b2c3d4-0001-4e5f-8a9b-1c2d3e4f5a01\",\"kind\":\"page\",\"rev\":8,\"published\":true,\"blocks\":4}],\"removed\":[],\"assignedIds\":{},\"hint\":\"Saved as a draft; visitors see it after site_publish.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-16T09:36:03.956Z",
+  "model": null
+}

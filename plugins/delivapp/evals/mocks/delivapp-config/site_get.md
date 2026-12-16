@@ -1,0 +1,7 @@
+---
+type: fixed
+expect:
+  domainId: "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d"
+---
+
+{"domain_id":"7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d","origin":"https://shukgrill.example","default_locale":"he","supported_locales":["he","en"],"territory_slugs":["tel-aviv","haifa"],"items":[{"id":"a1b2c3d4-0001-4e5f-8a9b-1c2d3e4f5a01","kind":"page","title":{"he":"דף הבית","en":"Home"},"slug":null,"is_home":true,"seo":{"title":{"he":"שוק גריל — גריל ישראלי במשלוח","en":"Shuk Grill — Israeli grill delivered"}},"settings":{"header":{"mode":"default"},"footer":{"mode":"default"}},"published_at":"2026-12-01T10:30:00Z","rev":7,"created_at":"2026-11-02T09:12:00Z","updated_at":"2026-12-01T10:30:00Z","updated_by":"owner","published":{"title":{"he":"דף הבית","en":"Home"},"slug":null},"blocks":4},{"id":"a1b2c3d4-0002-4e5f-8a9b-1c2d3e4f5a02","kind":"page","title":{"he":"פסח 2026","en":"Passover 2026"},"slug":"pesach","is_home":false,"seo":{},"settings":{"header":{"mode":"default"},"footer":{"mode":"default"}},"published_at":"2026-03-25T08:00:00Z","rev":3,"created_at":"2026-11-02T09:12:00Z","updated_at":"2026-03-25T08:00:00Z","updated_by":"owner","published":{"title":{"he":"פסח 2026","en":"Passover 2026"},"slug":"pesach"},"blocks":1}],"hint":"Items have a draft (what the editor shows) and published (what visitors see). Read one with site_get_item; build pages from the blocks in delivapp://site/blocks and the model in delivapp://site/model."}

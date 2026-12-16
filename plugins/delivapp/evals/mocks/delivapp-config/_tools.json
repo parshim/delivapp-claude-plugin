@@ -1,0 +1,264 @@
+{
+  "tools": [
+    {
+      "name": "site_list_domains",
+      "description": "The account's websites built with the Site Builder: app domains with the Site Builder switched on, each with its id (the domainId every other site_* tool takes), origin (the address), business_id (set for a single-restaurant site) and supported_locales (the languages its texts may have). Start here. A domain whose Site Builder is off is not listed: it is switched on by applicationDomain.detail.siteBuilder (config_write_value), which may need a plan with the Site Builder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "site_get",
+      "description": "One website's pages, headers and footers, without their block trees: id, kind, title, slug, is_home, seo, settings, published (the visitor's copy, or null when not published), published_at, rev. Also the site's default_locale, supported_locales and territory_slugs (slugs a page may not take). Read an item's blocks with site_get_item.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          }
+        },
+        "required": [
+          "domainId"
+        ]
+      }
+    },
+    {
+      "name": "site_get_item",
+      "description": "One page, header or footer in full: the draft (title, slug, seo, settings, content — the block tree) and published, the copy visitors see. rev is what a save of this item must send back. Block props are as the editor stores them; their fields are in delivapp://site/blocks/{type}.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          },
+          "itemId": {
+            "type": "string",
+            "description": "The item id (uuid) from site_get."
+          }
+        },
+        "required": [
+          "domainId",
+          "itemId"
+        ]
+      }
+    },
+    {
+      "name": "site_get_blocks",
+      "description": "The blocks a page, header or footer can be built from — the same as the resources delivapp://site/blocks and delivapp://site/blocks/{type}, for hosts that do not show resources. Without a type: every block, one line each (where it may go, slots, what it is for). With a type: that block's fields, slots and defaultProps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "A block type (e.g. hero) for its fields; omit for the list of all blocks."
+          }
+        }
+      }
+    },
+    {
+      "name": "site_get_model",
+      "description": "How a Site Builder site is shaped — the same as the resource delivapp://site/model: items and draft vs published, slugs and the home page, headers and footers, the block tree, and the value of every field type (Localized text, MediaRef, LinkTarget, rich text, style, theme). Read it once before building a page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "site_save_item",
+      "description": "Create a page, header or footer, or replace parts of one's DRAFT. Pass only what changes: fields left out keep their current value; `published` (what visitors see) is never touched here — site_publish does that. Without id a new item is created (kind page unless said). The block tree (`content`) is checked against the block catalogue: block ids are made when missing, `v` and default props filled in; an unknown block, a block where it may not go, a wrong slot, a data: address are refused with the JSON Pointer of each problem and nothing is saved. Field names: envelope snake_case (is_home, seo.og_image, settings.header.section_id); inside content the editor's names (delivapp://site/model). To change a few blocks of a big page use site_edit_blocks instead of resending the tree.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          },
+          "item": {
+            "type": "object",
+            "description": "The item, or the part of it that changes: { id?, kind?, title?, slug?, is_home?, seo?, settings?, content?, rev? }. title and seo texts are Localized ({\"he\": \"…\", \"en\": \"…\"}). rev from site_get_item guards against overwriting a change made since you read it; without it the current rev is used."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true: only check the item against the catalogue and say what would be saved; nothing is written.",
+            "default": false
+          }
+        },
+        "required": [
+          "domainId",
+          "item"
+        ]
+      }
+    },
+    {
+      "name": "site_edit_blocks",
+      "description": "Change blocks of one item's DRAFT without sending the whole tree, applied in order, then checked and saved at once:\n- {op:\"add\", block:{type, props?, style?, slots?}, parentId?, slot?, index?} — top level when parentId is omitted; into a slot of parentId (its only slot may be left out); at index, else last. Props not given take the type's defaults.\n- {op:\"update\", blockId, props?, style?, replaceProps?} — props are merged key by key (null removes a key) unless replaceProps; style is replaced.\n- {op:\"move\", blockId, parentId?, slot?, index?}\n- {op:\"remove\", blockId} — with its children.\nBlock ids are in site_get_item. The ids of added blocks come back in addedBlockIds. Visitors see it after site_publish.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          },
+          "itemId": {
+            "type": "string",
+            "description": "The page, header or footer (id from site_get)."
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Operations, applied in order."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true: apply and check, but do not save.",
+            "default": false
+          }
+        },
+        "required": [
+          "domainId",
+          "itemId",
+          "operations"
+        ]
+      }
+    },
+    {
+      "name": "site_publish",
+      "description": "Publish items: visitors see their current DRAFT from now on (title, slug, seo, settings, blocks). One save for all, so a page and the custom header it uses go out together. A page needs a slug (or to be the home page); the slug must be free and not reserved, an embed must be an allowed host — Hermes refuses otherwise with the item and path. Show the user what goes live and confirm first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          },
+          "itemIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of the pages, headers and footers to publish."
+          }
+        },
+        "required": [
+          "domainId",
+          "itemIds"
+        ]
+      }
+    },
+    {
+      "name": "site_unpublish",
+      "description": "Take items off the site: visitors no longer see them; their drafts stay and can be published again. Prefer this to site_delete_items. Confirm with the user first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          },
+          "itemIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of the items to take off the site."
+          }
+        },
+        "required": [
+          "domainId",
+          "itemIds"
+        ]
+      }
+    },
+    {
+      "name": "site_delete_items",
+      "description": "Delete items for good — draft and published copy; this cannot be undone. Pages that show a deleted custom header or footer go back to the site's default one in the same save. Prefer site_unpublish when the user may want it back; always confirm the exact items with the user first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          },
+          "itemIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of the items to delete."
+          }
+        },
+        "required": [
+          "domainId",
+          "itemIds"
+        ]
+      }
+    },
+    {
+      "name": "site_set_home",
+      "description": "Make a page the home page (the site's address without a slug), in the draft and, where published, for visitors. The current home page gets an address of its own: its draft slug, or formerHomeSlug.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          },
+          "pageId": {
+            "type": "string",
+            "description": "The page to make the home page."
+          },
+          "formerHomeSlug": {
+            "type": "string",
+            "description": "Slug for the current home page when it has none, e.g. \"welcome\"."
+          }
+        },
+        "required": [
+          "domainId",
+          "pageId"
+        ]
+      }
+    },
+    {
+      "name": "site_set_default_locale",
+      "description": "The site's default language: texts missing in a visitor's language fall back to it. One of the site's supported_locales (site_list_domains).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          },
+          "locale": {
+            "type": "string",
+            "description": "A locale code, e.g. he, en."
+          }
+        },
+        "required": [
+          "domainId",
+          "locale"
+        ]
+      }
+    },
+    {
+      "name": "site_media_upload_link",
+      "description": "Upload a photo or video FILE for a website's pages. Returns a link valid for 10 minutes; POST the file to it from your code sandbox: curl -sS -F file=@\"hero.jpg\" \"<uploadUrl>\". The answer of that POST is JSON: written: true and media — a MediaRef { image, image_settings } to put as is into a media prop (image.image, hero.image, seo.og_image…) with site_edit_blocks or site_save_item; otherwise error and message. JPEG, PNG, WebP or GIF up to 10 MB; MP4 or WebM up to 50 MB. A link may be used for several files, one POST each. Never put a data: address into a page: it is refused. If the POST never reaches the server (curl: Could not resolve host, connection refused or timed out, or a 403 from the sandbox's proxy saying the host is not allowed), the sandbox's network does not allow ai.delivapp.com. Do not retry and do not call it a DelivApp error. Tell the user exactly this: ai.delivapp.com has to be added to the domains allowed for code execution, in Claude's settings under Capabilities (on a Team or Enterprise plan the organisation's admin sets it, once for everyone); after adding it, ask you again in this chat, and if the upload is still blocked, in a new chat, since the setting may apply only to new conversations. Meanwhile the picture can be uploaded in the admin.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "description": "The site: an id from site_list_domains."
+          }
+        },
+        "required": [
+          "domainId"
+        ]
+      }
+    }
+  ]
+}

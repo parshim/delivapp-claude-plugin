@@ -1,0 +1,9 @@
+{
+  "input": {
+    "type": "order-cta"
+  },
+  "output": "{\"type\": \"order-cta\", \"v\": 1, \"allowedIn\": [\"page\", \"footer\"], \"slots\": [], \"fields\": {\"target\": \"select [business|chooser]\", \"business\": \"business\", \"types\": \"multiSelect [delivery|pickup|dinein]\", \"labels\": \"object {delivery:text localized, pickup:text localized, dinein:text localized}\", \"singleLabel\": \"text localized\", \"showStatus\": \"toggle\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-16T09:27:53.861Z",
+  "model": null
+}

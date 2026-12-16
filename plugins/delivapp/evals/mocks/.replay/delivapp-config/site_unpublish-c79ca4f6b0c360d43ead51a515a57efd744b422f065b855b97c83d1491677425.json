@@ -1,0 +1,12 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "itemIds": [
+      "a1b2c3d4-0002-4e5f-8a9b-1c2d3e4f5a02"
+    ]
+  },
+  "output": "{\"done\":true,\"dryRun\":false,\"version\":\"3f9a1c7e2b64\",\"items\":[{\"id\":\"a1b2c3d4-0002-4e5f-8a9b-1c2d3e4f5a02\",\"kind\":\"page\",\"rev\":4,\"published\":false,\"blocks\":1}],\"removed\":[],\"assignedIds\":{},\"hint\":\"The page is no longer published; visitors can't see it until it is published again.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-16T09:34:08.536Z",
+  "model": null
+}

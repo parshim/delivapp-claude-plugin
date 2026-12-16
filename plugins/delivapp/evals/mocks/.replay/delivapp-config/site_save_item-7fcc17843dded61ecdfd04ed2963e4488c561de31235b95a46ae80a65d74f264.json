@@ -1,0 +1,91 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "dryRun": true,
+    "item": {
+      "kind": "page",
+      "title": {
+        "he": "אודות",
+        "en": "About"
+      },
+      "slug": "about",
+      "is_home": false,
+      "seo": {
+        "title": {
+          "he": "הסיפור שלנו",
+          "en": "Our story"
+        }
+      },
+      "settings": {
+        "header": {
+          "mode": "default"
+        },
+        "footer": {
+          "mode": "default"
+        }
+      },
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "intro",
+            "props": {
+              "decoration": "none",
+              "titleLevel": "h1",
+              "title": {
+                "he": "הסיפור שלנו",
+                "en": "Our story"
+              },
+              "text": {
+                "he": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "פתחנו דוכן קטן בשוק תלפיות בחיפה ב-2015 ואת הסניף שלנו בתל אביב ב-2021. הבשר שלנו מגיע מהשוק כל בוקר, והתבלינים הם שלנו."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "en": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "We opened a small stall in Haifa's Talpiot market in 2015 and our Tel Aviv branch in 2021. Our meat comes from the market every morning and the spices are our own."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "buttons": [
+                {
+                  "label": {
+                    "he": "לתפריט",
+                    "en": "See the menu"
+                  },
+                  "link": {
+                    "kind": "system",
+                    "route": "menu"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "output": "{\"done\":false,\"dryRun\":true,\"version\":\"9a4f1c2e7b30\",\"items\":[{\"id\":\"3f8a2c1d-7b4e-4d9a-9c2f-5e6a1b0d8c37\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":1}],\"removed\":[],\"assignedIds\":{\"item\":\"3f8a2c1d-7b4e-4d9a-9c2f-5e6a1b0d8c37\"},\"addedBlockIds\":[],\"hint\":\"Checked; nothing was saved.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-16T09:37:26.622Z",
+  "model": null
+}

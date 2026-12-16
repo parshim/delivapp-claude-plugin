@@ -1,0 +1,9 @@
+{
+  "input": {
+    "type": "hero"
+  },
+  "output": "{\"type\": \"hero\", \"v\": 1, \"allowedIn\": [\"page\", \"footer\"], \"slots\": [], \"fields\": {\"mediaType\": \"select [image|video|slides]\", \"image\": \"media\", \"mobileImage\": \"media\", \"alt\": \"text localized\", \"video\": \"media\", \"poster\": \"media\", \"mobileVideo\": \"media\", \"slides\": \"list\", \"interval\": \"number\", \"logo\": \"media\", \"logoAlt\": \"text localized\", \"kicker\": \"text localized\", \"title\": \"text localized\", \"subtitle\": \"text localized\", \"buttons\": \"list\", \"titleLevel\": \"select [h1|h2]\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-16T09:35:43.804Z",
+  "model": null
+}

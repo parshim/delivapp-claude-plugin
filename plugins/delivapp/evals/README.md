@@ -15,9 +15,9 @@ claude plugin eval ./plugins/delivapp --ablation none --trust-plugin --no-publis
 - Results: `plugins/delivapp/evals/results/<timestamp>/report.html` (not committed).
 - On Windows PowerShell, call `claude.cmd`. The `claude.ps1` wrapper is blocked when script execution is off.
 
-## The mock analytics server
+## The mock servers
 
-The run does not reach DelivApp. The plugin's servers are replaced by mocks in `mocks/delivapp-analytics/`:
+The run does not reach DelivApp. The plugin's servers are replaced by mocks. Analytics, in `mocks/delivapp-analytics/`:
 - `_tools.json`: the real tool list (names, descriptions, input schemas).
 - `analytics_whoami.md`, `analytics_get_catalog.md`, `analytics_get_dashboard.md`: fixed answers. The catalogue
   is generated from the analytics seed (Hermes `AnalyticsJobExecutor/SeedData`) for the entities the reports skill
@@ -29,13 +29,31 @@ The run does not reach DelivApp. The plugin's servers are replaced by mocks in `
   listed in `results/<timestamp>/mock-recordings/ADOPT.txt`, checking each file's hash.
 
 The data is synthetic: never put a real account's figures here, because this repository is to become public.
-`delivapp-config` has no mock, so it does not start and a run cannot change anything.
+Configuration, in `mocks/delivapp-config/` (only the website tools, `site_*`, for now):
+- `_tools.json`: the real `site_*` tool list, taken from the Configuration MCP's sources (Hermes-AI `Tools/Site*.cs`).
+- `site_list_domains`, `site_get`, `site_get_model`, `site_media_upload_link`: fixed answers. The model is the server's
+  own content model text.
+- `site_get_item`: an agent mock that returns the two starting pages verbatim (a published home page, an old
+  Passover page) and whatever the run saved since.
+- `site_get_blocks`: an agent mock with the real block list (48 types) and a compact field list per type. A
+  fixed mock cannot answer both: a `{{file:…{input.type}}}` substitution fails when `type` is left out.
+- `_server.md`: one agent for the write tools (save, edit blocks, publish, unpublish, delete, home, language),
+  answering in the server's shape and refusing what the server refuses (unknown block, taken or reserved slug,
+  `data:` address).
+- A case can replace a file with its own `<case>/mocks/delivapp-config/<tool>.md` (no Site Builder, no website
+  access). MCP resources (`delivapp://site/*`) cannot be mocked; the skill reads the same through the tools.
+
+The same `.replay/` rule applies to both servers.
 
 **Why not production.** With `--mocks off` the real servers start, but the run's temporary Claude profile has no
 DelivApp sign-in (they come up `needs-auth`), so the model never reaches the data. Check real data by hand: ask a
 few of these questions in Claude with the plugin installed.
 
-## Cases (delivapp-reports)
+## Cases
+
+Run one skill's cases with `--tag website` (or any tag in the prompt files).
+
+### delivapp-reports
 
 | Case | Checks |
 |---|---|
@@ -45,3 +63,17 @@ few of these questions in Claude with the plugin installed.
 | `courier-cost-he` | courier cost and hours, in Hebrew |
 | `delivery-times` | minutes, not seconds |
 | `suggest-not-change` | at most two suggestions, offered and not applied |
+
+### delivapp-website (`--tag website`)
+
+A case is one message: evals have no simulated user, so a case checks what is done before the merchant answers.
+
+| Case | Checks |
+|---|---|
+| `site-about-outline-he` | proposes an outline in Hebrew and asks; saves and publishes nothing; invents no facts |
+| `site-about-build-en` | an agreed page saved as a draft: slug, texts in he and en, link to the menu; not published |
+| `site-edit-hero-button-he` | reads the page, changes one block with `site_edit_blocks` (`update`), does not resend the page, asks before publishing |
+| `site-catering-form-en` | a page with a form whose `notifyEmails` is the merchant's address; a draft |
+| `site-remove-pesach-he` | takes the page off (or asks); never deletes |
+| `site-no-site-builder-en` | no site: tells the merchant to contact DelivApp, builds nothing |
+| `site-no-scope-he` | no website access: says who allows it, does not retry |
