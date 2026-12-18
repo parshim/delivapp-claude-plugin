@@ -35,11 +35,14 @@ Configuration, in `mocks/delivapp-config/` (`config_whoami` and the website tool
 - `config_whoami`: a fixed answer, the synthetic account `shuk-grill` with its owner.
 - `site_list_domains`, `site_get`, `site_get_model`, `site_media_upload_link`: fixed answers. The model is the server's
   own content model text.
+- `site_get_brand`, `site_get_brand_model`: fixed answers (the brand of `shuk-grill`, rev 4; the server's brand
+  model text with the color tokens and fonts of its copy).
 - `site_get_item`: an agent mock that returns the two starting pages verbatim (a published home page, an old
   Passover page) and whatever the run saved since.
 - `site_get_blocks`: an agent mock with the real block list (48 types) and a compact field list per type. A
   fixed mock cannot answer both: a `{{file:…{input.type}}}` substitution fails when `type` is left out.
-- `_server.md`: one agent for the write tools (save, edit blocks, publish, unpublish, delete, home, language),
+- `_server.md`: one agent for the write tools (save, edit blocks, publish, unpublish, delete, home, language, and the
+  brand: save, history, restore),
   answering in the server's shape and refusing what the server refuses (unknown block, taken or reserved slug,
   `data:` address).
 - A case can replace a file with its own `<case>/mocks/delivapp-config/<tool>.md` (no Site Builder, no website
@@ -79,6 +82,9 @@ A case is one message: evals have no simulated user, so a case checks what is do
 | `site-remove-pesach-he` | takes the page off (or asks); never deletes |
 | `site-no-site-builder-en` | no site: tells the merchant to contact DelivApp, builds nothing |
 | `site-no-scope-he` | no website access: says who allows it, does not retry |
+| `site-brand-color-he` | an exact color: reads the brand, saves only `main-color` (no `customCss`), says it is live on every site |
+| `site-brand-modern-he` | a vague wish about the look: proposes hex colors and a font from the list, asks, saves nothing |
+| `site-brand-none-en` | no brand yet (a case mock): explains a first brand replaces today's look, asks, never `create: true` |
 
 ### delivapp-accounts (`--tag accounts`)
 

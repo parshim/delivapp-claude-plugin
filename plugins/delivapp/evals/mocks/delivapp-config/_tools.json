@@ -254,17 +254,151 @@
     },
     {
       "name": "site_media_upload_link",
-      "description": "Upload a photo or video FILE for a website's pages. Returns a link valid for 10 minutes; POST the file to it from your code sandbox: curl -sS -F file=@\"hero.jpg\" \"<uploadUrl>\". The answer of that POST is JSON: written: true and media — a MediaRef { image, image_settings } to put as is into a media prop (image.image, hero.image, seo.og_image…) with site_edit_blocks or site_save_item; otherwise error and message. JPEG, PNG, WebP or GIF up to 10 MB; MP4 or WebM up to 50 MB. A link may be used for several files, one POST each. Never put a data: address into a page: it is refused. If the POST never reaches the server (curl: Could not resolve host, connection refused or timed out, or a 403 from the sandbox's proxy saying the host is not allowed), the sandbox's network does not allow ai.delivapp.com. Do not retry and do not call it a DelivApp error. Tell the user exactly this: ai.delivapp.com has to be added to the domains allowed for code execution, in Claude's settings under Capabilities (on a Team or Enterprise plan the organisation's admin sets it, once for everyone); after adding it, ask you again in this chat, and if the upload is still blocked, in a new chat, since the setting may apply only to new conversations. Meanwhile the picture can be uploaded in the admin.",
+      "description": "Upload a photo, video, logo or font FILE for a website's pages or its brand. Returns a link valid for 10 minutes; POST the file to it from your code sandbox: curl -sS -F file=@\"hero.jpg\" \"<uploadUrl>\". The answer of that POST is JSON: written: true and media — a MediaRef { image, image_settings } to put as is into a media prop (image.image, hero.image, seo.og_image…) with site_edit_blocks or site_save_item, or into the brand's config.logo / favicon / shareImage with site_save_brand (a font: its media.image address into config.fonts); otherwise error and message. JPEG, PNG, WebP or GIF up to 10 MB; MP4 or WebM up to 50 MB; SVG up to 1 MB (a logo; never the icon or the share picture); WOFF2, WOFF, TTF or OTF fonts up to 5 MB. An SVG or a font is kept exactly as uploaded. A link may be used for several files, one POST each. Never put a data: address into a page or the brand: it is refused. If the POST never reaches the server (curl: Could not resolve host, connection refused or timed out, or a 403 from the sandbox's proxy saying the host is not allowed), the sandbox's network does not allow ai.delivapp.com. Do not retry and do not call it a DelivApp error. Tell the user exactly this: ai.delivapp.com has to be added to the domains allowed for code execution, in Claude's settings under Capabilities (on a Team or Enterprise plan the organisation's admin sets it, once for everyone); after adding it, ask you again in this chat, and if the upload is still blocked, in a new chat, since the setting may apply only to new conversations. Meanwhile the picture can be uploaded in the admin.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "domainId": {
-            "type": "string",
-            "description": "The site: an id from site_list_domains."
+            "description": "The site: an id from site_list_domains.",
+            "type": "string"
           }
         },
         "required": [
           "domainId"
+        ]
+      }
+    },
+    {
+      "name": "site_get_brand",
+      "description": "The brand every website of the account is drawn with (one per account, whatever domain is named): theme (colors by token, font, radius, customCss) and config (appName, languages, logo, favicon, share picture, SEO, analytics ids, app links, switches), with rev and who saved it last. exists: false when the account has none yet — then its sites use DelivApp's own files for it. A long customCss is shortened unless fullCss. Fields and color tokens: delivapp://site/brand (site_get_brand_model).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "description": "A site of the account: an id from site_list_domains.",
+            "type": "string"
+          },
+          "fullCss": {
+            "description": "true: theme.customCss in full (it may be 200 000 characters). Needed only to change it.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "domainId"
+        ]
+      }
+    },
+    {
+      "name": "site_get_brand_model",
+      "description": "What a brand holds — the same as the resource delivapp://site/brand: every theme and config field, the color tokens the site reads (what each one colors and its default), the fonts, what pictures fit the logo, icon and share picture, and what happens to an account without a brand. Read it once before changing a brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "site_save_brand",
+      "description": "Change the brand of every website of the account. Send ONLY what changes: in theme.colors each token is set on its own and null removes it (back to the default); any other field of theme or config is replaced whole and null removes it. Everything not sent stays as it is — customCss included. Examples: {theme: {colors: {\"main-color\": \"#e30613\", \"typography-on-main\": \"#ffffff\"}}}; {config: {logo: <media from site_media_upload_link>}}; {theme: {font: \"heebo\", radius: 12}}. The answer lists each change (path, from, to). Save what the user asked for in exact terms (a color, a name); values you chose yourself (a palette for \"more modern\") are shown to the user and confirmed first. dryRun only checks. An account without a brand is refused unless create: true (see delivapp://site/brand: it replaces what its sites show today). Visitors see a save within about a minute; the previous version stays in site_brand_history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "description": "A site of the account: an id from site_list_domains.",
+            "type": "string"
+          },
+          "theme": {
+            "description": "Theme fields that change: { colors?: { token: color | null }, font?, radius?, customCss? }.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "default": null
+          },
+          "config": {
+            "description": "Config fields that change, e.g. { appName }, { logo }, { defaultSeo }, { allowedLocales, defaultLocale }.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "default": null
+          },
+          "rev": {
+            "description": "The rev site_get_brand showed: the save is refused (BRAND_CONFLICT) if someone saved since. Default: the current rev.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "create": {
+            "description": "true only to create the account's first brand, after the user agreed (it replaces what its sites show today).",
+            "type": "boolean",
+            "default": false
+          },
+          "dryRun": {
+            "description": "true: work out the changes and check them, but do not save.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "domainId"
+        ]
+      }
+    },
+    {
+      "name": "site_brand_history",
+      "description": "The brand's past saves, newest first (the last 50): rev, when, by whom. With rev: that save in full (theme and config as they were), to compare or to put back with site_restore_brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "description": "A site of the account: an id from site_list_domains.",
+            "type": "string"
+          },
+          "rev": {
+            "description": "A rev from the list: that save in full. Omit for the list.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "fullCss": {
+            "description": "With rev: theme.customCss in full rather than shortened.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "domainId"
+        ]
+      }
+    },
+    {
+      "name": "site_restore_brand",
+      "description": "Make an earlier save (rev from site_brand_history) the brand again, theme and config whole. It is a new save: the current brand stays in the history and can be put back the same way. The answer lists what changes; show it to the user and confirm first (dryRun only lists).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "description": "A site of the account: an id from site_list_domains.",
+            "type": "string"
+          },
+          "rev": {
+            "description": "The rev to put back, from site_brand_history.",
+            "type": "integer"
+          },
+          "dryRun": {
+            "description": "true: list the changes, do not save.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "domainId",
+          "rev"
         ]
       }
     }

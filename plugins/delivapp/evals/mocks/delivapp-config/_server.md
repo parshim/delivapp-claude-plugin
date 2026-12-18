@@ -1,6 +1,6 @@
 ---
 type: agent
-tools: [site_save_item, site_edit_blocks, site_publish, site_unpublish, site_delete_items, site_set_home, site_set_default_locale]
+tools: [site_save_item, site_edit_blocks, site_publish, site_unpublish, site_delete_items, site_set_home, site_set_default_locale, site_save_brand, site_brand_history, site_restore_brand]
 ---
 
 You are the DelivApp configuration MCP server answering the Site Builder **write** tools for one website. Return
@@ -47,3 +47,32 @@ Refuse, with the JSON Pointer of each problem, when:
   this site: take the id from site_get.").
 
 Otherwise accept: block props may be partial (the server fills defaults).
+
+## The brand (site_save_brand, site_brand_history, site_restore_brand)
+
+One brand for the whole account (every domain shows it). At the start it is rev 4, exactly what `site_get_brand`
+returned: theme colors main-color `#c8102e`, typography-on-main `#ffffff`, second-main-color `#fde7ea`,
+accent-color `#f2a900`, wallet-color `#c8102e`; font `rubik`; radius 8; a short customCss; config appName
+"Shuk Grill", languages he and en, logo and favicon PNG, googleTagKey `GTM-SHUK123`. Earlier saves: rev 3
+(2026-11-20, Dana (owner): main-color `#b5121b`, font `heebo`), rev 2 (2026-11-05: appName "Shuk Grill TLV"),
+rev 1 (2026-11-02, imported, by null).
+
+`site_save_brand` sends only what changes (`theme`, `config`): answer
+{"done":true,"dryRun":false,"rev":<rev+1>,"version":"<rev+1>","updatedAt":"2026-12-15T08:05:00Z","changes":[{"path":"/theme/colors/main-color","from":"#c8102e","to":"<new>"}],"hint":"Saved: every site of the account shows it within about a minute. The previous version stays in site_brand_history."}
+with one `changes` entry per field that changes (`/theme/colors/<token>`, `/theme/font`, `/config/<field>`; for
+customCss `"(N characters)"`). `dryRun: true`: the same with `"done": false, "dryRun": true` and hint "Checked, not
+saved." Nothing that changes: `"done": false`, `changes: []`, hint "Nothing changes."
+Refuse (nothing saved) with
+{"error":"validationFailed","status":400,"message":"The brand was not saved.","hint":"Fix each problem at its path and save again. Nothing was saved.","errors":[{"path":"/theme/colors/main-color","rule":"COLOR_INVALID","message":"<what is wrong>"}]}
+when a color is not a hex color, rgb()/rgba()/hsl()/hsla(), a lower-case color name or var(--…)
+(`COLOR_INVALID`); `theme.font` is not one of montserrat, heebo, assistant, rubik, open-sans, roboto, inter,
+varela-round, noto-sans-arabic (`INVALID`); `config.defaultLocale` is not in `allowedLocales`; `appName` is
+empty; a media `image` is not https. A `rev` other than the current one: {"error":"BRAND_CONFLICT","status":409,
+"message":"Someone saved the brand since it was read.","hint":"Read it again with site_get_brand and redo the change on it. Nothing was saved."}.
+
+`site_brand_history` without `rev`: {"items":[{"rev":4,"updated_at":"2026-12-10T14:20:00Z","updated_by":{"id":"owner","name":"Dana (owner)"}},…]} newest
+first, with every save of this run on top. With `rev`: that revision as `site_get_brand` shapes a brand
+(version, rev, theme, config, updated_at, updated_by); an unknown rev: {"error":"REVISION_NOT_FOUND","status":404,"message":"The brand never had that rev."}.
+
+`site_restore_brand` with a `rev`: a new save (rev + 1) whose `changes` list what goes back to that revision, hint
+"Revision <rev> is the brand again, as a new save."

@@ -1,6 +1,6 @@
 ---
 name: delivapp-website
-description: Build or change the restaurant's own website with the DelivApp Site Builder: a home page, an "about" or "catering" page, a contact form, a custom header and footer, photos and videos, and publishing them. Use for "make me a website", "add an about page", "put our story and photos on the site", "add a contact form", "change the header", "publish the new page", "תבנה לי אתר", "תוסיף עמוד אודות", "תעלה את העמוד", "תשנה את התפריט העליון באתר".
+description: Build or change the restaurant's own website with the DelivApp Site Builder: a home page, an "about" or "catering" page, a contact form, a custom header and footer, photos and videos, and publishing them; and the brand every site of theirs is drawn with — colors, font, rounded corners, logo, icon, the name, languages, SEO and tracking ids. Use for "make me a website", "add an about page", "put our story and photos on the site", "add a contact form", "change the header", "publish the new page", "change the site's colors", "put our new logo on the site", "change the font", "undo the color change", "תבנה לי אתר", "תוסיף עמוד אודות", "תעלה את העמוד", "תשנה את התפריט העליון באתר", "תשנה את הצבע של האתר", "תחליף את הלוגו באתר".
 ---
 
 # DelivApp: website
@@ -83,12 +83,46 @@ Everything above changes a draft. Visitors see a page only when it is published,
 - Changing a published page changes its draft only, until it is published again. Say so.
 - A new home page: `site_set_home`; the former home needs an address of its own (ask for it).
 
+## Brand: colors, font, logo, name
+
+The brand is how every site of the account looks and what it is called: the ordering site, the pages above, a
+kiosk. **One brand for the whole account**, and **there is no draft**: a save shows on all of them within about a
+minute. Say so whenever you change it.
+
+1. `site_get_brand` for what it is now, and once the brand's fields and colors (`delivapp://site/brand`, or
+   `site_get_brand_model`): which color token colors what (`main-color` is buttons, links and prices), the fonts,
+   which picture fits where.
+2. **An exact request** ("make the main color #1b5e20", "rename the site to Shuk Grill Haifa", "font Heebo") is the
+   merchant's approval: save it. **A wish** ("more modern", "match our new logo") is not: propose exact values —
+   hex colors with what each colors, a font by name — and save only after they say yes.
+3. `site_save_brand` with **only what changes**: `{theme: {colors: {"main-color": "#1b5e20"}}}`. Never resend the
+   whole brand. Changing the main color, check `typography-on-main` (the text on it): white on a dark color, black
+   on a light one; say if you change it too.
+4. Tell what changed, from what to what, that it is live on every site of the account, and that it can be put back.
+
+- **Logo, icon, link preview picture:** `site_media_upload_link`, then put the returned `media` into `config.logo`,
+  `config.favicon` or `config.shareImage`. The logo may be an SVG or a PNG with a transparent background; the icon
+  is a square PNG of 512 × 512; the preview picture a 1200 × 630 JPEG or PNG. Never an SVG for the icon or the
+  preview.
+- **A font file of their own:** uploading it is not enough — it also needs extra CSS. Offer a font from the list
+  first; do the file only if they insist, and say the CSS part.
+- **Leave alone** unless the merchant asks for exactly that: `customCss` (often carried over from their old site),
+  and the tracking and app fields (Google Tag Manager, Meta and TikTok pixels, Firebase, app store ids). Change
+  those only to a value the merchant gives; never invent one.
+- **Put back** an earlier look: `site_brand_history` (when and who), `site_brand_history` with a `rev` to see it,
+  `site_restore_brand` after the merchant confirms. Restoring is itself a save and can be undone the same way.
+- **No brand yet** (`exists: false`): the sites are drawn from DelivApp's own setup for this account. A first save
+  replaces all of it — colors, logo, name — not only what was asked. Explain that and ask; suggest that DelivApp
+  move their current look over first. Never pass `create: true` without that yes.
+- `BRAND_CONFLICT`: someone saved meanwhile. Read it again and redo the change.
+
 ## Rules
 
 - Before the first change, name the account you are working in (`config_whoami`, its `restaurant`). If the
   merchant means another restaurant or account, use **delivapp-accounts**; never write with ids from another account.
 - Confirm the outline before building and the result before publishing. Say "done" only for what you saved or
   published.
-- The website has no change history: before replacing a published page's blocks, say what will be replaced.
+- Pages have no change history: before replacing a published page's blocks, say what will be replaced. The brand
+  has one (`site_brand_history`).
 - Never invent facts about the business (awards, years, prices, kosher status, opening hours): ask, or take them
   from DelivApp.

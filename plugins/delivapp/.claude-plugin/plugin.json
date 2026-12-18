@@ -1,7 +1,7 @@
 {
   "name": "delivapp",
-  "description": "Set up and run online ordering and delivery for your restaurant with DelivApp, in conversation: build the menu, draw delivery zones and fees, connect payments, launch promotions, build your website and follow sales. Sign in with your DelivApp account, or create one from the sign-in page. Works in Hebrew and English.",
-  "version": "0.6.2",
+  "description": "Set up and run online ordering and delivery for your restaurant with DelivApp, in conversation: build the menu, draw delivery zones and fees, connect payments, launch promotions, build your website and its look, and follow sales. Sign in with your DelivApp account, or create one from the sign-in page. Works in Hebrew and English.",
+  "version": "0.7.0",
   "author": {
     "name": "DelivApp"
   },
