@@ -15,16 +15,20 @@ of the page", "the menu bar", "the form" — never block types or ids.
    and say which. Several: ask which. None: the Site Builder is not on for any of their sites. It is switched on
    per site by DelivApp, and on a plan account it needs a plan that includes the website. Tell the merchant to
    contact DelivApp support, and stop.
-   - **Check for a second, hidden domain before building.** An account can have two application domains — an
-     "app" domain (origin often null) and a "site" domain whose `origin` is the public host that actually serves
-     visitors — and `site_list_domains` returns only domains with Site Builder already on, so the serving domain
-     can be invisible there. List all of them (`applicationDomains.list` via the configuration tools) and compare
-     `origin`, `applicationDomain.detail.siteBuilder`, `supportedLanguages` and `acquisitionMode` per domain.
-     Build and publish on the domain whose origin matches the public address; if Site Builder, languages or
-     acquisition are off on that domain, say so and ask before enabling them there (plan permitting). Pages
-     published on the other domain read back correctly but render as a blank ordering shell on the live host —
-     that split, not a frontend bug, is the first thing to check when a published page shows only the shell.
-     The brand is shared across both domains; pages, headers and footers are not.
+   - **Build only on the domain that serves the site's address.** An account can have two application domains:
+     the app's (no `origin`, only a key for the mobile app) and the site's, whose `origin` is the public address.
+     `site_list_domains` lists only domains with the Site Builder on, so the site's domain can be missing there —
+     and a listed domain without an `origin` shows its pages nowhere: they read back fine while the live site
+     shows only the empty ordering shell. That split, not a frontend bug, is the first thing to check when a
+     published page shows only the shell. If a listed domain has no `origin`, see every domain with
+     `config_list_items` (`panelId: applicationDomains.list`) and compare `origin`,
+     `applicationDomain.detail.siteBuilder`, `supportedLanguages` and `acquisitionMode`.
+   - Never switch the Site Builder on for a domain without an `origin` (DelivApp refuses it). On the site's domain,
+     if the Site Builder, its languages or acquisition mode are off, say so and ask before switching them on with
+     `config_write_value` (the plan must include the website).
+   - A domain marked `isPlatformDomain` is DelivApp's to configure: the merchant cannot switch its Site Builder,
+     languages or acquisition mode, and neither can you. Tell the merchant to ask DelivApp support, and stop.
+   - The brand is shared by every domain of the account; pages, headers and footers belong to one domain.
 2. `site_get`: what the site already has — pages, headers, footers, which are published, which is the home page.
 3. Read the building blocks and the content model once (`delivapp://site/blocks` and `delivapp://site/model`, or
    `site_get_blocks` / `site_get_model`), then the full definition of each block type you are about to use.
@@ -95,8 +99,8 @@ Everything above changes a draft. Visitors see a page only when it is published,
   icons), and photos re-hosted through `site_media_upload_link` rather than hotlinked from the merchant's old
   site. Also audit unset brand color tokens: fine-tuning tokens left unset do not reliably follow the main
   color and can render white-on-white (e.g. the bottom-bar action button); propose exact values and save only
-  after a yes, since brand saves go live at once. Check brand `defaultLocation` matches the business, not a
-  default city.
+  after a yes, since brand saves go live at once. Check the brand's `config.defaultLocation` (the site's map
+  centre) is the business, not a default city — it is not the domain's `applicationDomain.detail.defaultLocation`.
 - Taking a page off the site: `site_unpublish`; its draft stays and it can come back. Delete (`site_delete_items`)
   only when they ask for it by name: it cannot be undone.
 - Changing a published page changes its draft only, until it is published again. Say so.

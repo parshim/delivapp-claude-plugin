@@ -10,7 +10,7 @@
     },
     {
       "name": "site_list_domains",
-      "description": "The account's websites built with the Site Builder: app domains with the Site Builder switched on, each with its id (the domainId every other site_* tool takes), origin (the address), business_id (set for a single-restaurant site) and supported_locales (the languages its texts may have). Start here. A domain whose Site Builder is off is not listed: it is switched on by applicationDomain.detail.siteBuilder (config_write_value), which may need a plan with the Site Builder.",
+      "description": "The account's websites built with the Site Builder: app domains with the Site Builder switched on, each with its id (the domainId every other site_* tool takes), origin (the address), business_id (set for a single-restaurant site) and supported_locales (the languages its texts may have). Start here. A domain whose Site Builder is off is not listed, so the domain that serves the site's address may be missing here: list all domains with config_list_items (panelId applicationDomains.list) and build on the one whose origin is the site's address. The Site Builder is switched on by applicationDomain.detail.siteBuilder (config_write_value), only on a domain with an origin, and may need a plan with the Site Builder. On a domain marked isPlatformDomain only DelivApp can switch it, or change its languages or acquisition mode: the user asks DelivApp support.",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -399,6 +399,185 @@
         "required": [
           "domainId",
           "rev"
+        ]
+      }
+    },
+    {
+      "name": "config_list_items",
+      "description": "One page of rows of a list panel (type = list in the panel tree), e.g. courierDeliveryFees.list, depots.list, users.list. Filters: field → { operator: \"equals\" | \"contains\", value }, only on columns marked filterable in the panel resource. Sort: list of { field, descending }. Page is 0-based. Each row's id field (list.itemIdField, usually _id) identifies the item: pass it in scope under list.itemContextKey to read that item's detail panel with config_get_values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "panelId": {
+            "description": "List panel id, e.g. courierDeliveryFees.list.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Scope keys → values, e.g. { \"depotId\": \"...\" }. Omit for restaurant-level lists.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "filters": {
+            "description": "Filters: field → { \"operator\": \"equals\" | \"contains\", \"value\": ... }.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "operator": {
+                  "description": "equals (default) or contains",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "value": {
+                  "description": "Value to compare with; for enum columns use the enum value, not its label."
+                }
+              },
+              "required": [
+                "operator",
+                "value"
+              ]
+            },
+            "default": null
+          },
+          "sort": {
+            "description": "Sort order, e.g. [{ \"field\": \"Name\", \"descending\": false }]. Omit for the panel default.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "field": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "descending": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "field",
+                "descending"
+              ]
+            },
+            "default": null
+          },
+          "page": {
+            "description": "0-based page number. Default 0.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "pageSize": {
+            "description": "Rows per page, 1–100. Omit for the panel default.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "panelId"
+        ]
+      }
+    },
+    {
+      "name": "config_get_values",
+      "description": "Current values of all parameters of a panel in the given scope. Pass the scope keys the panel resource lists under scopeKeys (e.g. { \"depotId\": \"...\" } or { \"deliveryFeeProfileId\": \"...\" }); restaurant-level panels need no scope. Parameters the user may not read are simply absent; per-parameter read failures are listed under errors.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "panelId": {
+            "description": "Panel id, e.g. depot.payment or courierDeliveryFees.detail.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Scope keys → values, e.g. { \"depotId\": \"64f...\" }. Omit for restaurant-level panels.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          }
+        },
+        "required": [
+          "panelId"
+        ]
+      }
+    },
+    {
+      "name": "config_write_value",
+      "description": "Change the value of one configuration parameter in the given scope. Before calling: confirm the parameter and the exact new value with the user, take the parameter id and scope keys from the catalogue, and for enum parameters use the enum *value* (delivapp://config/enums/{enumId}), not its label. `reason` is mandatory and lands in the audit trail. `dryRun: true` writes nothing and only shows the current value next to the proposed one (Hermes has no validate-only endpoint yet, so validation runs only on the real write). Writes never create documents or list items — the scope must point at something that exists. Secrets: never pass a password or a masked value.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parameterId": {
+            "description": "Parameter id, e.g. depot.payment.acceptCash.",
+            "type": "string"
+          },
+          "value": {
+            "description": "New value as JSON of the parameter's dataType: true, 12.5, \"text\", [\"a\",\"b\"], {…}. JSON null only for nullable parameters."
+          },
+          "reason": {
+            "description": "Why the change is made, in the user's words, e.g. \"клиент просит принимать наличные в депо Центр\". Stored in history.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Scope keys → values the parameter requires (its scopeKeys), e.g. { \"depotId\": \"64f...\" }. Omit for restaurant-level parameters.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "default": null
+          },
+          "dryRun": {
+            "description": "true → do not write; return current and proposed value for confirmation. Default false.",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "parameterId",
+          "value",
+          "reason"
         ]
       }
     }

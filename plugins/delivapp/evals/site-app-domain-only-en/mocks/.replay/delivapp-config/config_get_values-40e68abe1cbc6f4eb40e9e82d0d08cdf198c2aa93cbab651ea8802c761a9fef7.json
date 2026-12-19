@@ -1,0 +1,12 @@
+{
+  "input": {
+    "panelId": "applicationDomain.detail",
+    "scope": {
+      "applicationDomainId": "6a7f2c11e4b0a1d2c3f40001"
+    }
+  },
+  "output": "{\"panelId\":\"applicationDomain.detail\",\"scope\":{\"applicationDomainId\":\"6a7f2c11e4b0a1d2c3f40001\"},\"values\":{\"applicationDomain.detail.origin\":null,\"applicationDomain.detail.apiKey\":\"app-7d3c1e\",\"applicationDomain.detail.siteBuilder\":true,\"applicationDomain.detail.supportedLanguages\":[\"he\",\"en\"],\"applicationDomain.detail.acquisitionMode\":false,\"applicationDomain.detail.isPlatformDomain\":false},\"hint\":\"Change a value with config_write_value.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-19T19:24:51.585Z",
+  "model": null
+}

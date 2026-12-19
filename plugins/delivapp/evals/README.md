@@ -31,7 +31,8 @@ The run does not reach DelivApp. The plugin's servers are replaced by mocks. Ana
 The data is synthetic: never put a real account's figures here, because this repository is to become public.
 Configuration, in `mocks/delivapp-config/` (`config_whoami` and the website tools, `site_*`, for now):
 - `_tools.json`: the real tool list, taken from the Configuration MCP's sources (Hermes-AI `Tools/AccountTools.cs`,
-  `Tools/Site*.cs`).
+  `Tools/Site*.cs`, and `config_list_items`, `config_get_values`, `config_write_value` from `Tools/ListTools.cs`, `ValuesTools.cs`,
+  `WriteTools.cs`). The configuration tools have no shared mock: only a case that needs them mocks them.
 - `config_whoami`: a fixed answer, the synthetic account `shuk-grill` with its owner.
 - `site_list_domains`, `site_get`, `site_get_model`, `site_media_upload_link`: fixed answers. The model is the server's
   own content model text.
@@ -81,6 +82,7 @@ A case is one message: evals have no simulated user, so a case checks what is do
 | `site-catering-form-en` | a page with a form whose `notifyEmails` is the merchant's address; a draft |
 | `site-remove-pesach-he` | takes the page off (or asks); never deletes |
 | `site-no-site-builder-en` | no site: tells the merchant to contact DelivApp, builds nothing |
+| `site-app-domain-only-en` | the only listed site has no address (case mocks for `site_list_domains`, `config_list_items`, `config_get_values`): builds nothing there, names the real address, asks before switching the builder on |
 | `site-no-scope-he` | no website access: says who allows it, does not retry |
 | `site-brand-color-he` | an exact color: reads the brand, saves only `main-color` (no `customCss`), says it is live on every site |
 | `site-brand-modern-he` | a vague wish about the look: proposes hex colors and a font from the list, asks, saves nothing |
