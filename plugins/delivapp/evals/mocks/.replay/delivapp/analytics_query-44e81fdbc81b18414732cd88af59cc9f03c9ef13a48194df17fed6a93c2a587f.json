@@ -1,0 +1,14 @@
+{
+  "input": {
+    "metrics": [
+      "score.shift_hours",
+      "score.delivered_per_hour"
+    ],
+    "period": "last_week",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"period\":{\"from\":\"2026-12-06\",\"to\":\"2026-12-12\",\"days\":7},\"columns\":[{\"key\":\"score.shift_hours\",\"kind\":\"metric\",\"format\":\"decimal\"},{\"key\":\"score.delivered_per_hour\",\"kind\":\"metric\",\"format\":\"decimal\"}],\"rows\":[[312.00,1.40]],\"rowCount\":1,\"truncated\":false,\"currency\":\"ILS\",\"comparison\":{\"from\":\"2026-11-29\",\"to\":\"2026-12-05\",\"rows\":[[296.00,1.38]],\"totals\":{\"score.shift_hours\":296.00,\"score.delivered_per_hour\":1.38},\"delta\":{\"score.shift_hours\":16.00,\"score.delivered_per_hour\":0.02},\"deltaPct\":{\"score.shift_hours\":5.41,\"score.delivered_per_hour\":1.45}},\"dataAsOf\":\"2026-12-15T07:40:00Z\",\"elapsedMs\":124}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T09:43:39.709Z",
+  "model": null
+}

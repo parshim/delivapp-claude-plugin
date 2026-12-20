@@ -1,0 +1,9 @@
+{
+  "input": {
+    "type": "buttons"
+  },
+  "output": "{\"type\": \"buttons\", \"v\": 1, \"allowedIn\": [\"page\", \"header\", \"footer\"], \"slots\": [], \"fields\": {\"items\": \"list\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T09:46:14.003Z",
+  "model": null
+}

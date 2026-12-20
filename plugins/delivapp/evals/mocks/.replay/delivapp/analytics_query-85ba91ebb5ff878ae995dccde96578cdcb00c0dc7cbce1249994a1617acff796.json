@@ -1,0 +1,17 @@
+{
+  "input": {
+    "metrics": [
+      "revenue.total",
+      "orders.active_count"
+    ],
+    "period": "last_week",
+    "dimensions": [
+      "order.date"
+    ],
+    "timeGrain": "day"
+  },
+  "output": "{\"period\":{\"from\":\"2026-12-06\",\"to\":\"2026-12-12\",\"days\":7},\"columns\":[{\"key\":\"order.date\",\"kind\":\"dimension\",\"grain\":\"day\"},{\"key\":\"revenue.total\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"orders.active_count\",\"kind\":\"metric\",\"format\":\"integer\"}],\"rows\":[[\"2026-12-06\",6120.40,66],[\"2026-12-07\",5530.00,60],[\"2026-12-08\",6620.00,72],[\"2026-12-09\",6800.50,74],[\"2026-12-10\",10050.20,109],[\"2026-12-11\",10110.40,110],[\"2026-12-12\",4580.80,50]],\"rowCount\":7,\"truncated\":false,\"currency\":\"ILS\",\"totals\":{\"revenue.total\":49812.30,\"orders.active_count\":541},\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":104}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T10:03:47.374Z",
+  "model": null
+}

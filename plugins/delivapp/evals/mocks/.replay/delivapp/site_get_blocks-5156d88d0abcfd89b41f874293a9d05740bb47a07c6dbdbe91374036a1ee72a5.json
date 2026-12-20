@@ -1,9 +1,0 @@
-{
-  "input": {
-    "type": "branches"
-  },
-  "output": "{\"type\": \"branches\", \"v\": 1, \"allowedIn\": [\"page\", \"footer\"], \"slots\": [], \"fields\": {\"title\": \"text localized\", \"selection\": \"select [manual|all]\", \"items\": \"list\", \"orderLabel\": \"text localized\", \"show\": \"object {address:toggle, phone:toggle, hours:toggle, status:toggle, kosher:toggle, order:toggle, navigation:toggle, call:toggle}\", \"cityFilter\": \"toggle\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
-  "verdict": "ok",
-  "recordedAt": "2026-12-16T09:27:54.988Z",
-  "model": null
-}

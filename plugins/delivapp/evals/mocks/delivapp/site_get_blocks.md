@@ -14,7 +14,7 @@ You are the DelivApp configuration MCP server answering `site_get_blocks`. Answe
 
 ## Block list
 
-# Site Builder blocks — 48 types (copy of Loop-Web-Next origin/feature/page_builder ed1b4732 (2026-12-15))
+# Site Builder blocks — 49 types (copy of Loop-Web-Next origin/codex/page-builder-delivery-information 2ec40e24 (2026-12-20))
 # format: type (category; in: where it may be used; root only; max per page; slots) — label: description
 # fields, value shapes and default props of one type: delivapp://site/blocks/{type} or site_get_blocks(type)
 # the content model (items, links, media, rich text, style): delivapp://site/model
@@ -50,6 +50,7 @@ branches (ordering; in: page,footer) — Branches: Branches of a chain with addr
 branch-info (ordering; in: page,footer) — Branch details: One branch: name, kosher line, address with navigation, phone, live opening hours with open-now status, accessibility features and an Order button.
 map (ordering; in: page,footer) — Map: A Google map of the business (or a typed-in place) with Waze and Google Maps buttons. Loads lazily and needs no API key.
 loyalty-club (ordering; in: page,footer) — Loyalty club: Club call-to-action with benefits and an image. Guests see “Join” (sign-in, then the wallet); signed-in members see “My wallet”. Hidden when the club is off.
+delivery-information (ordering; in: page) — Delivery information: Public delivery information from the business API, or a directory of delivery businesses. Automatically selects the single business when applicable.
 feature-cards (marketing; in: page,footer) — Feature cards: A grid of cards, each with a picture or an icon, a title, a short text and a link — e.g. Events / Franchise / Jobs. Cards can be flat, raised, outlined or with the text over the picture.
 stats (marketing; in: page,footer) — Numbers: Big numbers with short captions — e.g. founded in 1982, 3 generations, 12 branches. The numbers count up once when they scroll into view.
 faq (marketing; in: page,footer) — FAQ: Frequently asked questions that open and close. Also tells Google about the questions (FAQ rich results).
@@ -305,6 +306,10 @@ benefits: list
 image: media
 joinLabel: text localized
 memberLabel: text localized
+
+### delivery-information (v 1; in: page)
+title: text localized
+business: business (default "auto")
 
 ### feature-cards (v 1; in: page,footer)
 items: list

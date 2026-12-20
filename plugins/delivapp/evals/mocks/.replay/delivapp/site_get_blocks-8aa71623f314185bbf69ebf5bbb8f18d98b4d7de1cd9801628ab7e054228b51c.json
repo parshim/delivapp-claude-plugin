@@ -1,0 +1,9 @@
+{
+  "input": {
+    "type": "intro"
+  },
+  "output": "{\"type\": \"intro\", \"v\": 1, \"allowedIn\": [\"page\", \"footer\"], \"slots\": [], \"fields\": {\"decoration\": \"select [none|ornament|icon]\", \"ornament\": \"media\", \"icon\": \"icon\", \"kicker\": \"text localized\", \"title\": \"text localized required\", \"text\": \"richText\", \"buttons\": \"list\", \"titleLevel\": \"select [h1|h2|h3]\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T09:52:55.035Z",
+  "model": null
+}

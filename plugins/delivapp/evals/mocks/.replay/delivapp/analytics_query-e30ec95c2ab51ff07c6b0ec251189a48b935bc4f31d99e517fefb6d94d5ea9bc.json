@@ -1,0 +1,20 @@
+{
+  "input": {
+    "metrics": [
+      "revenue.total",
+      "orders.active_count",
+      "orders.avg_value",
+      "orders.cancel_rate",
+      "revenue.lost",
+      "discounts.rate",
+      "orders.complaint_rate"
+    ],
+    "from": "2026-11-15",
+    "to": "2026-12-14",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"error\":\"mixed_entities\",\"message\":\"Metrics come from more than one entity: revenue, orders, discounts. Split the query by entity.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T09:58:32.911Z",
+  "model": null
+}

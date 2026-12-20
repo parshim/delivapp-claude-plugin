@@ -1,9 +1,0 @@
-{
-  "input": {
-    "type": "feature-cards"
-  },
-  "output": "{\"type\": \"feature-cards\", \"v\": 1, \"allowedIn\": [\"page\", \"footer\"], \"slots\": [], \"fields\": {\"items\": \"list\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
-  "verdict": "ok",
-  "recordedAt": "2026-12-16T09:27:52.728Z",
-  "model": null
-}

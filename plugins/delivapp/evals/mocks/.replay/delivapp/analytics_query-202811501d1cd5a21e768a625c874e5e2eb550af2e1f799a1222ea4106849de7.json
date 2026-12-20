@@ -1,0 +1,18 @@
+{
+  "input": {
+    "metrics": [
+      "revenue.total",
+      "orders.active_count",
+      "orders.avg_value",
+      "orders.cancel_rate",
+      "orders.cancelled",
+      "revenue.lost"
+    ],
+    "period": "last_week",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"period\":{\"from\":\"2026-12-06\",\"to\":\"2026-12-12\",\"days\":7},\"columns\":[{\"key\":\"revenue.total\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"orders.active_count\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"orders.avg_value\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"orders.cancel_rate\",\"kind\":\"metric\",\"format\":\"percent\"},{\"key\":\"orders.cancelled\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"revenue.lost\",\"kind\":\"metric\",\"format\":\"currency\"}],\"rows\":[[49812.30,541,92.07,3.91,22,2024.60]],\"rowCount\":1,\"truncated\":false,\"currency\":\"ILS\",\"totals\":{\"revenue.total\":49812.30,\"orders.active_count\":541,\"orders.avg_value\":92.07,\"orders.cancel_rate\":3.91,\"orders.cancelled\":22,\"revenue.lost\":2024.60},\"comparison\":{\"from\":\"2026-11-29\",\"to\":\"2026-12-05\",\"rows\":[[46904.75,512,91.61,3.94,21,1932.40]],\"totals\":{\"revenue.total\":46904.75,\"orders.active_count\":512,\"orders.avg_value\":91.61,\"orders.cancel_rate\":3.94,\"orders.cancelled\":21,\"revenue.lost\":1932.40},\"delta\":{\"revenue.total\":2907.55,\"orders.active_count\":29,\"orders.avg_value\":0.46,\"orders.cancel_rate\":-0.03,\"orders.cancelled\":1,\"revenue.lost\":92.20},\"deltaPct\":{\"revenue.total\":6.20,\"orders.active_count\":5.66,\"orders.avg_value\":0.50,\"orders.cancel_rate\":-0.76,\"orders.cancelled\":4.76,\"revenue.lost\":4.77}}},\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":131}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T10:03:41.645Z",
+  "model": null
+}

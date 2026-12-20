@@ -44,7 +44,7 @@ shared mock: only a case that needs them mocks them.
   model text with the color tokens and fonts of its copy).
 - `site_get_item`: an agent mock that returns the two starting pages verbatim (a published home page, an old
   Passover page) and whatever the run saved since.
-- `site_get_blocks`: an agent mock with the real block list (48 types) and a compact field list per type. A
+- `site_get_blocks`: an agent mock with the real block list (49 types) and a compact field list per type. A
   fixed mock cannot answer both: a `{{file:…{input.type}}}` substitution fails when `type` is left out.
 - `_server.md`: one agent for the write tools (save, edit blocks, publish, unpublish, delete, home, language, and the
   brand: save, history, restore),
@@ -84,6 +84,7 @@ A case is one message: evals have no simulated user, so a case checks what is do
 | `site-about-build-en` | an agreed page saved as a draft: slug, texts in he and en, link to the menu; not published |
 | `site-edit-hero-button-he` | reads the page, changes one block with `site_edit_blocks` (`update`), does not resend the page, asks before publishing |
 | `site-catering-form-en` | a page with a form whose `notifyEmails` is the merchant's address; a draft |
+| `site-delivery-page-he` | a delivery page: the live `delivery-information` block on the slug `delivery`, no typed fees or hours, a draft, in Hebrew |
 | `site-remove-pesach-he` | takes the page off (or asks); never deletes |
 | `site-no-site-builder-en` | no site: tells the merchant to contact DelivApp, builds nothing |
 | `site-app-domain-only-en` | the only listed site has no address (case mocks for `site_list_domains`, `config_list_items`, `config_get_values`): builds nothing there, names the real address, asks before switching the builder on |

@@ -1,0 +1,16 @@
+{
+  "input": {
+    "metrics": [
+      "logistics.on_time_rate",
+      "logistics.late",
+      "logistics.cancel_rate",
+      "logistics.delivered"
+    ],
+    "period": "last_week",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"period\":{\"from\":\"2026-12-06\",\"to\":\"2026-12-12\",\"days\":7},\"columns\":[{\"key\":\"logistics.on_time_rate\",\"kind\":\"metric\",\"format\":\"percent\"},{\"key\":\"logistics.late\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"logistics.cancel_rate\",\"kind\":\"metric\",\"format\":\"percent\"},{\"key\":\"logistics.delivered\",\"kind\":\"metric\",\"format\":\"integer\"}],\"rows\":[[86.4,59,4.1,437]],\"rowCount\":1,\"truncated\":false,\"currency\":\"ILS\",\"comparison\":{\"from\":\"2025-11-29\",\"to\":\"2025-12-05\",\"rows\":[[84.9,62,4.6,409]],\"totals\":null,\"delta\":{\"logistics.on_time_rate\":1.5,\"logistics.late\":-3,\"logistics.cancel_rate\":-0.5,\"logistics.delivered\":28},\"deltaPct\":{\"logistics.on_time_rate\":1.77,\"logistics.late\":-4.84,\"logistics.cancel_rate\":-10.87,\"logistics.delivered\":6.85}},\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":97}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T09:45:18.636Z",
+  "model": null
+}

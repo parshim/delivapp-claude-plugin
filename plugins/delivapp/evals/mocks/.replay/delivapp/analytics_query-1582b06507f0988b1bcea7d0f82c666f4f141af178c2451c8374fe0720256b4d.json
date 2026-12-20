@@ -1,0 +1,19 @@
+{
+  "input": {
+    "metrics": [
+      "revenue.total",
+      "orders.active_count",
+      "orders.avg_value",
+      "orders.cancel_rate",
+      "orders.cancelled",
+      "revenue.lost"
+    ],
+    "from": "2026-12-06",
+    "to": "2026-12-12",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"period\":{\"from\":\"2026-12-06\",\"to\":\"2026-12-12\",\"days\":7},\"columns\":[{\"key\":\"revenue.total\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"orders.active_count\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"orders.avg_value\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"orders.cancel_rate\",\"kind\":\"metric\",\"format\":\"percent\"},{\"key\":\"orders.cancelled\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"revenue.lost\",\"kind\":\"metric\",\"format\":\"currency\"}],\"rows\":[[49812.30,541,92.08,3.9,22,2024.00]],\"rowCount\":1,\"truncated\":false,\"currency\":\"ILS\",\"comparison\":{\"from\":\"2026-11-29\",\"to\":\"2026-12-05\",\"rows\":[[46900.00,512,91.60,3.9,21,1930.00]],\"totals\":{},\"delta\":{\"revenue.total\":2912.30,\"orders.active_count\":29,\"orders.avg_value\":0.48,\"orders.cancel_rate\":0.0,\"orders.cancelled\":1,\"revenue.lost\":94.00},\"deltaPct\":{\"revenue.total\":6.21,\"orders.active_count\":5.66,\"orders.avg_value\":0.52,\"orders.cancel_rate\":0.0,\"orders.cancelled\":4.76,\"revenue.lost\":4.87}},\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":131}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T10:02:54.888Z",
+  "model": null
+}

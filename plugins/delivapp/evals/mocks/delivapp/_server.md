@@ -36,7 +36,7 @@ There are no custom headers or footers. Keep track of what earlier calls in this
 {"error":"validationFailed","status":400,"message":"The item was not saved.","hint":"Fix each problem at its path and save again. Nothing was saved.","errors":[{"path":"/content/blocks/0/type","rule":"unknownBlock","message":"<what is wrong>"}]}
 
 Refuse, with the JSON Pointer of each problem, when:
-- a block `type` is not one of: section, columns, row, card, spacer, divider, heading, rich-text, image, buttons, icon-list, video, embed, hero, intro, image-text, image-carousel, banner-slider, gallery, cta-banner, marquee, order-cta, menu-categories, products, featured-product, opening-hours, contact-info, branches, branch-info, map, loyalty-club, feature-cards, stats, faq, testimonials, logo-strip, timeline, announcement-bar, form, social-links, floating-buttons, header-bar, logo, nav-menu, cart-button, account-button, language-switcher, copyright;
+- a block `type` is not one of: section, columns, row, card, spacer, divider, heading, rich-text, image, buttons, icon-list, video, embed, hero, intro, image-text, image-carousel, banner-slider, gallery, cta-banner, marquee, order-cta, menu-categories, products, featured-product, opening-hours, contact-info, branches, branch-info, map, loyalty-club, delivery-information, feature-cards, stats, faq, testimonials, logo-strip, timeline, announcement-bar, form, social-links, floating-buttons, header-bar, logo, nav-menu, cart-button, account-button, language-switcher, copyright;
 - a header-only block (`header-bar`, `cart-button`, `account-button`, `language-switcher`) is in a page, or a
   page block is in a header;
 - a page slug is not lower-case latin letters, digits and `-` (2–60 chars), is reserved (home, explore, list,

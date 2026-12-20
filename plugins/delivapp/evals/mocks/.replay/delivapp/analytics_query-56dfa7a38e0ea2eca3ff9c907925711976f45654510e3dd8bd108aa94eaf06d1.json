@@ -1,0 +1,18 @@
+{
+  "input": {
+    "metrics": [
+      "orders.active_count",
+      "revenue.total"
+    ],
+    "dimensions": [
+      "order.dayPart"
+    ],
+    "from": "2026-11-15",
+    "to": "2026-12-12",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"period\":{\"from\":\"2026-11-15\",\"to\":\"2026-12-12\",\"days\":28},\"columns\":[{\"key\":\"order.dayPart\",\"kind\":\"dimension\"},{\"key\":\"orders.active_count\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"revenue.total\",\"kind\":\"metric\",\"format\":\"currency\"}],\"rows\":[[\"morning\",312,28740.10],[\"lunch\",780,72410.55],[\"afternoon\",298,27520.40],[\"dinner\",605,56930.25],[\"late_night\",91,6326.85]],\"rowCount\":5,\"truncated\":false,\"currency\":\"ILS\",\"totals\":{\"orders.active_count\":2086,\"revenue.total\":191928.15},\"comparison\":{\"from\":\"2026-10-18\",\"to\":\"2026-11-14\",\"rows\":[[\"morning\",300,27110.20],[\"lunch\",752,69880.40],[\"afternoon\",287,26450.75],[\"dinner\",582,54930.10],[\"late_night\",87,6383.95]],\"totals\":{\"orders.active_count\":2008,\"revenue.total\":184755.40},\"delta\":{\"orders.active_count\":78,\"revenue.total\":7172.75},\"deltaPct\":{\"orders.active_count\":3.88,\"revenue.total\":3.88}},\"dataAsOf\":\"2026-12-15T07:40:00Z\",\"elapsedMs\":151}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T10:00:29.094Z",
+  "model": null
+}

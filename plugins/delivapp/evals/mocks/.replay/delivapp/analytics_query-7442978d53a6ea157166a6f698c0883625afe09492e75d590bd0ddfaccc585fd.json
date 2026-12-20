@@ -1,0 +1,18 @@
+{
+  "input": {
+    "metrics": [
+      "delivery.avg_seconds",
+      "delivery.count",
+      "delivery.assign_seconds",
+      "delivery.to_pickup_seconds",
+      "delivery.wait_depot_seconds",
+      "delivery.last_mile_seconds"
+    ],
+    "from": "2026-11-29",
+    "to": "2026-12-05"
+  },
+  "output": "{\"period\":{\"from\":\"2026-11-29\",\"to\":\"2026-12-05\",\"days\":7},\"columns\":[{\"key\":\"delivery.avg_seconds\",\"kind\":\"metric\",\"format\":\"seconds\"},{\"key\":\"delivery.count\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"delivery.assign_seconds\",\"kind\":\"metric\",\"format\":\"seconds\"},{\"key\":\"delivery.to_pickup_seconds\",\"kind\":\"metric\",\"format\":\"seconds\"},{\"key\":\"delivery.wait_depot_seconds\",\"kind\":\"metric\",\"format\":\"seconds\"},{\"key\":\"delivery.last_mile_seconds\",\"kind\":\"metric\",\"format\":\"seconds\"}],\"rows\":[[2112,409,128,372,556,1056]],\"rowCount\":1,\"truncated\":false,\"currency\":\"ILS\",\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":104}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T09:45:26.792Z",
+  "model": null
+}

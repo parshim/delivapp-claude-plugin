@@ -1,0 +1,23 @@
+{
+  "input": {
+    "metrics": [
+      "delivery.avg_seconds",
+      "delivery.count",
+      "delivery.assign_seconds",
+      "delivery.to_pickup_seconds",
+      "delivery.wait_depot_seconds",
+      "delivery.last_mile_seconds",
+      "logistics.on_time_rate",
+      "logistics.late",
+      "logistics.cancel_rate",
+      "delivery.avg_seconds_clean",
+      "delivery.max_seconds"
+    ],
+    "period": "last_week",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"error\":\"mixed_entities\",\"message\":\"Metrics come from more than one entity: delivery (delivery.avg_seconds, delivery.count, delivery.assign_seconds, delivery.to_pickup_seconds, delivery.wait_depot_seconds, delivery.last_mile_seconds, delivery.avg_seconds_clean, delivery.max_seconds), logistics (logistics.on_time_rate, logistics.late, logistics.cancel_rate). Split the query by entity.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T09:45:04.787Z",
+  "model": null
+}

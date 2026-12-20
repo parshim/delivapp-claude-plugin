@@ -58,7 +58,14 @@ A good start for a restaurant's home page:
 4. Opening hours, address and map (`opening-hours`, `contact-info`, `map`), or the branches (`branches`).
 5. Reviews or questions (`testimonials`, `faq`), and a final order button (`order-cta` or `cta-banner`).
 
-Other pages are usually "About", "Catering / events" with a `form`, or "Contact".
+Other pages are usually "About", "Catering / events" with a `form`, "Contact", or "Delivery".
+
+**Delivery information** (fees, minimum order, delivery hours and times, delivery offers, per branch) is one block,
+`delivery-information`: it shows DelivApp's live terms, so never type fees, areas or hours as text, and do not ask
+the merchant for them. Leave `business` as `"auto"` (one restaurant, or a list of the delivering branches), or set one
+branch. A page with the slug `delivery` becomes the site's delivery page (`{origin}/{lang}/delivery`); link to it
+with `{kind: "system", route: "delivery"}`. The terms themselves are changed in DelivApp's delivery settings, not
+on the site.
 
 ## Build
 

@@ -1,0 +1,14 @@
+{
+  "input": {
+    "metrics": [
+      "logistics.on_time_rate",
+      "logistics.late"
+    ],
+    "from": "2026-11-29",
+    "to": "2026-12-05"
+  },
+  "output": "{\"period\":{\"from\":\"2026-11-29\",\"to\":\"2026-12-05\",\"days\":7},\"columns\":[{\"key\":\"logistics.on_time_rate\",\"kind\":\"metric\",\"format\":\"percent\"},{\"key\":\"logistics.late\",\"kind\":\"metric\",\"format\":\"integer\"}],\"rows\":[[84.9,62]],\"rowCount\":1,\"truncated\":false,\"currency\":\"ILS\",\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":101}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T09:45:28.924Z",
+  "model": null
+}

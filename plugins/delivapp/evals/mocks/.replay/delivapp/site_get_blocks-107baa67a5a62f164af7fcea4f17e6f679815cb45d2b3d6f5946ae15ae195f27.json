@@ -1,9 +1,0 @@
-{
-  "input": {
-    "type": "timeline"
-  },
-  "output": "{\"type\": \"timeline\", \"v\": 1, \"allowedIn\": [\"page\", \"footer\"], \"slots\": [], \"fields\": {\"items\": \"list\", \"layout\": \"select [vertical|horizontal]\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
-  "verdict": "ok",
-  "recordedAt": "2026-12-16T09:27:51.780Z",
-  "model": null
-}

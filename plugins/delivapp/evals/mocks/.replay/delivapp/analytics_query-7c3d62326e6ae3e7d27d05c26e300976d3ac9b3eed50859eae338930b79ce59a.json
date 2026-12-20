@@ -1,0 +1,23 @@
+{
+  "input": {
+    "metrics": [
+      "money.payout",
+      "money.payout_hourly",
+      "money.payout_delivery",
+      "money.payout_compensation",
+      "money.shifts",
+      "money.own_deliveries",
+      "money.cost_per_delivery",
+      "money.cost_per_shift_hour",
+      "money.deliveries_per_hour",
+      "money.external_cost",
+      "money.external_deliveries"
+    ],
+    "period": "last_week",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"period\":{\"from\":\"2026-12-06\",\"to\":\"2026-12-12\",\"days\":7},\"columns\":[{\"key\":\"money.payout\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.payout_hourly\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.payout_delivery\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.payout_compensation\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.shifts\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"money.own_deliveries\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"money.cost_per_delivery\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.cost_per_shift_hour\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.deliveries_per_hour\",\"kind\":\"metric\",\"format\":\"decimal\"},{\"key\":\"money.external_cost\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"money.external_deliveries\",\"kind\":\"metric\",\"format\":\"integer\"}],\"rows\":[[14040.00,14040.00,0.00,0.00,58,390,36.00,45.00,1.25,1560.00,40]],\"rowCount\":1,\"truncated\":false,\"currency\":\"ILS\",\"comparison\":{\"from\":\"2026-11-29\",\"to\":\"2026-12-05\",\"rows\":[[13410.00,13410.00,0.00,0.00,55,372,36.05,45.00,1.25,1365.00,35]],\"totals\":{\"money.payout\":13410.00,\"money.payout_hourly\":13410.00,\"money.payout_delivery\":0.00,\"money.payout_compensation\":0.00,\"money.shifts\":55,\"money.own_deliveries\":372,\"money.cost_per_delivery\":36.05,\"money.cost_per_shift_hour\":45.00,\"money.deliveries_per_hour\":1.25,\"money.external_cost\":1365.00,\"money.external_deliveries\":35},\"delta\":{\"money.payout\":630.00,\"money.payout_hourly\":630.00,\"money.payout_delivery\":0.00,\"money.payout_compensation\":0.00,\"money.shifts\":3,\"money.own_deliveries\":18,\"money.cost_per_delivery\":-0.05,\"money.cost_per_shift_hour\":0.00,\"money.deliveries_per_hour\":0.00,\"money.external_cost\":195.00,\"money.external_deliveries\":5},\"deltaPct\":{\"money.payout\":4.70,\"money.payout_hourly\":4.70,\"money.payout_delivery\":0.00,\"money.payout_compensation\":0.00,\"money.shifts\":5.45,\"money.own_deliveries\":4.84,\"money.cost_per_delivery\":-0.14,\"money.cost_per_shift_hour\":0.00,\"money.deliveries_per_hour\":0.00,\"money.external_cost\":14.29,\"money.external_deliveries\":14.29}},\"dataAsOf\":\"2026-12-15T05:10:00Z\",\"elapsedMs\":131}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T09:42:51.646Z",
+  "model": null
+}

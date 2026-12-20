@@ -1,0 +1,19 @@
+{
+  "input": {
+    "metrics": [
+      "revenue.total",
+      "orders.active_count",
+      "orders.cancel_rate"
+    ],
+    "dimensions": [
+      "order.orderSource"
+    ],
+    "from": "2026-11-15",
+    "to": "2026-12-12",
+    "compareWithPreviousPeriod": true
+  },
+  "output": "{\"period\":{\"from\":\"2026-11-15\",\"to\":\"2026-12-12\",\"days\":28},\"columns\":[{\"key\":\"order.orderSource\",\"kind\":\"dimension\"},{\"key\":\"revenue.total\",\"kind\":\"metric\",\"format\":\"currency\"},{\"key\":\"orders.active_count\",\"kind\":\"metric\",\"format\":\"integer\"},{\"key\":\"orders.cancel_rate\",\"kind\":\"metric\",\"format\":\"percent\"}],\"rows\":[[\"web\",72932.70,793,3.6],[\"app\",65255.81,709,3.4],[\"wolt\",42224.19,459,3.7],[\"kiosk\",11515.45,125,3.2]],\"rowCount\":4,\"truncated\":false,\"currency\":\"ILS\",\"totals\":{\"revenue.total\":191928.15,\"orders.active_count\":2086,\"orders.cancel_rate\":3.5},\"comparison\":{\"from\":\"2026-10-18\",\"to\":\"2026-11-14\",\"rows\":[[\"web\",70207.05,763,3.6],[\"app\",62816.84,683,3.4],[\"wolt\",40646.19,442,3.8],[\"kiosk\",11085.32,120,3.3]],\"totals\":{\"revenue.total\":184755.40,\"orders.active_count\":2008,\"orders.cancel_rate\":3.6},\"delta\":{\"revenue.total\":7172.75,\"orders.active_count\":78,\"orders.cancel_rate\":-0.1},\"deltaPct\":{\"revenue.total\":3.88,\"orders.active_count\":3.88,\"orders.cancel_rate\":-2.78}},\"dataAsOf\":\"2026-12-15T07:40:00Z\",\"elapsedMs\":156}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T10:00:22.086Z",
+  "model": null
+}

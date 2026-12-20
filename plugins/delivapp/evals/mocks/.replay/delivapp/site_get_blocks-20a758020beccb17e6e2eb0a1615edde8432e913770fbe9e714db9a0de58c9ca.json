@@ -1,9 +1,0 @@
-{
-  "input": {
-    "type": "heading"
-  },
-  "output": "{\"type\": \"heading\", \"v\": 1, \"allowedIn\": [\"page\", \"header\", \"footer\"], \"slots\": [], \"fields\": {\"kicker\": \"text localized\", \"text\": \"text localized required\", \"level\": \"select [h1|h2|h3|h4]\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
-  "verdict": "ok",
-  "recordedAt": "2026-12-16T09:25:46.015Z",
-  "model": null
-}
