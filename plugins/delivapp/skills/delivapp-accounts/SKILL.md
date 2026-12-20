@@ -1,6 +1,6 @@
 ---
 name: delivapp-accounts
-description: Say which DelivApp account the conversation is connected to, and switch to another account for a merchant who has more than one (several restaurants, a chain with separate accounts). Use for "which account am I in", "switch to my other restaurant", "I have two accounts", "connect to another account", "work on <name> instead", "באיזה חשבון אני", "תחליף לחשבון השני", "יש לי שתי מסעדות", "תעבור למסעדה השנייה".
+description: Say which DelivApp account the conversation is connected to, and switch to another account for a merchant who has more than one (several restaurants, a chain with separate accounts). Use for "which account am I in", "switch to my other restaurant", "I have two accounts", "connect to another account", "work on the other restaurant instead", "באיזה חשבון אני", "תחליף לחשבון השני", "יש לי שתי מסעדות", "תעבור למסעדה השנייה".
 ---
 
 # DelivApp: which account, and switching accounts
