@@ -1,7 +1,6 @@
 {
   "input": {
     "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
-    "dryRun": true,
     "item": {
       "kind": "page",
       "title": {
@@ -12,10 +11,10 @@
       "seo": {
         "title": {
           "he": "קייטרינג לאירועים — שוק גריל",
-          "en": "Event Catering — Shuk Grill"
+          "en": "Event catering — Shuk Grill"
         },
         "description": {
-          "he": "שוק גריל מקייטרת אירועים בתל אביב ובחיפה. השאירו פרטים ונחזור אליכם.",
+          "he": "שוק גריל מספקים קייטרינג לאירועים בתל אביב ובחיפה. השאירו פרטים ונחזור אליכם.",
           "en": "Shuk Grill caters events in Tel Aviv and Haifa. Leave your details and we'll get back to you."
         }
       },
@@ -36,7 +35,7 @@
               "decoration": "none",
               "title": {
                 "he": "קייטרינג לאירועים",
-                "en": "Event Catering"
+                "en": "Event catering"
               },
               "titleLevel": "h1",
               "text": {
@@ -51,7 +50,7 @@
                       "content": [
                         {
                           "type": "text",
-                          "text": "אנחנו מקייטרים אירועים בתל אביב ובחיפה."
+                          "text": "אנחנו מספקים קייטרינג לאירועים בתל אביב ובחיפה."
                         }
                       ]
                     }
@@ -87,17 +86,13 @@
                 "he": "פנייה לאירוע",
                 "en": "Event inquiry"
               },
-              "text": {
-                "he": "השאירו פרטים ונחזור אליכם.",
-                "en": "Leave your details and we'll get back to you."
-              },
               "fields": [
                 {
                   "id": "name",
                   "type": "text",
                   "label": {
-                    "he": "שם",
-                    "en": "Name"
+                    "he": "שם מלא",
+                    "en": "Full name"
                   },
                   "required": true
                 },
@@ -146,8 +141,8 @@
       }
     }
   },
-  "output": "{\"done\":false,\"dryRun\":true,\"version\":\"3f9a1c7e2b4d\",\"items\":[{\"id\":\"e7d2a9c4-1b6f-4c3e-9a8d-5f0b2c1e4d7a\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":2}],\"removed\":[],\"assignedIds\":{\"item\":\"e7d2a9c4-1b6f-4c3e-9a8d-5f0b2c1e4d7a\"},\"addedBlockIds\":[],\"hint\":\"Checked; nothing was saved.\"}",
+  "output": "{\"done\":true,\"dryRun\":false,\"version\":\"8b4d2e6f1a09\",\"items\":[{\"id\":\"5e2d9f81-7b3a-4c60-9e14-2a8f6d1c0b93\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":2}],\"removed\":[],\"assignedIds\":{\"item\":\"5e2d9f81-7b3a-4c60-9e14-2a8f6d1c0b93\"},\"hint\":\"Saved as a draft; visitors see it after site_publish.\"}",
   "verdict": "ok",
-  "recordedAt": "2026-12-20T09:53:06.219Z",
+  "recordedAt": "2026-12-20T10:19:45.274Z",
   "model": null
 }

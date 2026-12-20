@@ -1,0 +1,9 @@
+{
+  "input": {
+    "type": "text"
+  },
+  "output": "{\"error\":\"invalidArgument\",\"message\":\"Unknown block type 'text'. Call site_get_blocks without a type for the list.\",\"hint\":\"Fix the argument named in the message and call again. Nothing was sent to Hermes.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T10:20:10.028Z",
+  "model": null
+}

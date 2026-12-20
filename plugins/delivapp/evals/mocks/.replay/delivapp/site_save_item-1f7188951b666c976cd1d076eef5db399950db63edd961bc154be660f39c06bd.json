@@ -11,19 +11,11 @@
       "seo": {
         "title": {
           "he": "קייטרינג לאירועים — שוק גריל",
-          "en": "Event Catering — Shuk Grill"
+          "en": "Event catering — Shuk Grill"
         },
         "description": {
-          "he": "שוק גריל מקייטרת אירועים בתל אביב ובחיפה. השאירו פרטים ונחזור אליכם.",
+          "he": "שוק גריל מספקים קייטרינג לאירועים בתל אביב ובחיפה. השאירו פרטים ונחזור אליכם.",
           "en": "Shuk Grill caters events in Tel Aviv and Haifa. Leave your details and we'll get back to you."
-        }
-      },
-      "settings": {
-        "header": {
-          "mode": "default"
-        },
-        "footer": {
-          "mode": "default"
         }
       },
       "content": {
@@ -32,49 +24,14 @@
           {
             "type": "intro",
             "props": {
-              "decoration": "none",
               "title": {
                 "he": "קייטרינג לאירועים",
-                "en": "Event Catering"
+                "en": "Event catering"
               },
-              "titleLevel": "h1",
               "text": {
-                "he": {
-                  "type": "doc",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "attrs": {
-                        "align": "center"
-                      },
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "אנחנו מקייטרים אירועים בתל אביב ובחיפה."
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "en": {
-                  "type": "doc",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "attrs": {
-                        "align": "center"
-                      },
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "We cater events in Tel Aviv and Haifa."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              },
-              "buttons": []
+                "he": "אנחנו מספקים קייטרינג לאירועים בתל אביב ובחיפה.",
+                "en": "We cater events in Tel Aviv and Haifa."
+              }
             }
           },
           {
@@ -83,7 +40,7 @@
               "preset": "events",
               "name": "Catering inquiries",
               "title": {
-                "he": "פנייה לאירוע",
+                "he": "בקשה להצעת מחיר לאירוע",
                 "en": "Event inquiry"
               },
               "text": {
@@ -95,8 +52,8 @@
                   "id": "name",
                   "type": "text",
                   "label": {
-                    "he": "שם",
-                    "en": "Name"
+                    "he": "שם מלא",
+                    "en": "Full name"
                   },
                   "required": true
                 },
@@ -133,8 +90,8 @@
                 "en": "Send"
               },
               "successMessage": {
-                "he": "תודה! קיבלנו את הפנייה ונחזור אליכם בהקדם.",
-                "en": "Thank you! We received your inquiry and will get back to you soon."
+                "he": "תודה! קיבלנו את הפרטים ונחזור אליכם בהקדם.",
+                "en": "Thank you! We got your details and will get back to you soon."
               },
               "notifyEmails": [
                 "events@shukgrill.example"
@@ -145,8 +102,8 @@
       }
     }
   },
-  "output": "{\"done\":true,\"dryRun\":false,\"version\":\"3f9a1c7e2b4d\",\"items\":[{\"id\":\"e7d2a9c4-1b6f-4c3e-9a8d-5f0b2c1e4d7a\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":2}],\"removed\":[],\"assignedIds\":{\"item\":\"e7d2a9c4-1b6f-4c3e-9a8d-5f0b2c1e4d7a\"},\"addedBlockIds\":[],\"hint\":\"Saved as a draft; visitors see it after site_publish.\"}",
+  "output": "{\"done\":true,\"dryRun\":false,\"version\":\"c4e8f1a09d27\",\"items\":[{\"id\":\"8f2d6b1e-4a7c-4d3e-9b5f-0c1a2e3d4b69\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":2}],\"removed\":[],\"assignedIds\":{\"item\":\"8f2d6b1e-4a7c-4d3e-9b5f-0c1a2e3d4b69\"},\"hint\":\"Saved as a draft; visitors see it after site_publish.\"}",
   "verdict": "ok",
-  "recordedAt": "2026-12-20T09:53:23.359Z",
+  "recordedAt": "2026-12-20T10:20:55.416Z",
   "model": null
 }

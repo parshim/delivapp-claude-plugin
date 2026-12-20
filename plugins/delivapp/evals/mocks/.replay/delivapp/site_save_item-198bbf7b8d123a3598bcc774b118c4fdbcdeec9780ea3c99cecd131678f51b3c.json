@@ -1,0 +1,41 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "dryRun": true,
+    "item": {
+      "kind": "page",
+      "title": {
+        "he": "קייטרינג",
+        "en": "Catering"
+      },
+      "slug": "catering",
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "form",
+            "props": {
+              "preset": "events",
+              "name": "Catering inquiries",
+              "submitLabel": {
+                "he": "שליחה",
+                "en": "Send"
+              },
+              "successMessage": {
+                "he": "תודה!",
+                "en": "Thanks!"
+              },
+              "notifyEmails": [
+                "events@shukgrill.example"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "output": "{\"done\":false,\"dryRun\":true,\"version\":\"3f9a made2c71e05\",\"items\":[{\"id\":\"e7c2a9d4-5b1f-4c8e-9a3d-2f6b8e1c0d47\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":1}],\"removed\":[],\"assignedIds\":{\"item\":\"e7c2a9d4-5b1f-4c8e-9a3d-2f6b8e1c0d47\"},\"hint\":\"Checked; nothing was saved.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T10:20:28.962Z",
+  "model": null
+}

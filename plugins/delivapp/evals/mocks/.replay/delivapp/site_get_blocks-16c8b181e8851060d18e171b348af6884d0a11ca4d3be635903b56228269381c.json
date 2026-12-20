@@ -1,0 +1,9 @@
+{
+  "input": {
+    "type": "delivery-information"
+  },
+  "output": "{\"type\": \"delivery-information\", \"v\": 1, \"allowedIn\": [\"page\"], \"slots\": [], \"fields\": {\"title\": \"text localized\", \"business\": \"business (default \\\"auto\\\")\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-20T10:21:13.198Z",
+  "model": null
+}
