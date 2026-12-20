@@ -32,8 +32,8 @@ Builder is switched on for the site by DelivApp (on a plan account, a plan that 
 ## More than one account
 
 Claude works on one DelivApp account at a time: the one you signed in to. To work on another restaurant, sign out
-of DelivApp and sign in again with that account's user (`user@account`), in both DelivApp connections:
-- Claude Code: `/mcp` → `delivapp-config` → Re-authenticate, then the same for `delivapp-analytics`.
+of DelivApp and sign in again with that account's user (`user@account`):
+- Claude Code: `/mcp` → `delivapp` → Re-authenticate.
 - Claude app or claude.ai: Settings → Connectors → disconnect DelivApp and connect it again.
 
 Ask "which account am I in?" at any time.
@@ -70,8 +70,8 @@ Claude מאשר איתכם לפני כל שינוי, וכל שינוי מופי�
 ## יותר מחשבון אחד
 
 Claude עובד על חשבון DelivApp אחד בכל פעם: החשבון שאליו התחברתם. כדי לעבוד על מסעדה אחרת, מתנתקים מ-DelivApp
-ומתחברים שוב עם המשתמש של החשבון האחר (`user@account`), בשני החיבורים של DelivApp:
-- Claude Code: `/mcp` ← `delivapp-config` ← Re-authenticate, ואותו דבר עבור `delivapp-analytics`.
+ומתחברים שוב עם המשתמש של החשבון האחר (`user@account`):
+- Claude Code: `/mcp` ← `delivapp` ← Re-authenticate.
 - אפליקציית Claude או claude.ai: Settings ← Connectors ← מנתקים את DelivApp ומחברים מחדש.
 
 אפשר לשאול בכל רגע "באיזה חשבון אני?".

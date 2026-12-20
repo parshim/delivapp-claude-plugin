@@ -5,7 +5,7 @@ tags: ["he","accounts"]
 runs: 2
 max_turns: 15
 timeout_seconds: 600
-allowed_tools: ["Skill","mcp__plugin_delivapp_delivapp-config__*","mcp__plugin_delivapp_delivapp-analytics__*"]
+allowed_tools: ["Skill","mcp__plugin_delivapp_delivapp__*"]
 ---
 
 באיזה חשבון של DelivApp אני מחובר עכשיו?

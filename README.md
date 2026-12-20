@@ -21,10 +21,10 @@ install **delivapp**.
 |---|---|
 | `.claude-plugin/marketplace.json` | The marketplace: one plugin. |
 | `plugins/delivapp/.claude-plugin/plugin.json` | Plugin manifest. Bump `version` on every change. |
-| `plugins/delivapp/.mcp.json` | The DelivApp MCP servers (configuration, analytics). |
+| `plugins/delivapp/.mcp.json` | The DelivApp MCP server: configuration, website and analytics behind one sign-in. |
 | `plugins/delivapp/skills/` | Merchant workflows: getting started, menu, delivery, reports, website, accounts. |
 
-The MCP servers themselves are developed elsewhere. This repository holds only what a Claude user installs.
+The MCP server itself is developed elsewhere. This repository holds only what a Claude user installs.
 
 ## License
 

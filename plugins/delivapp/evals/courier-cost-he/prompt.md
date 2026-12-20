@@ -5,7 +5,7 @@ tags: ["he", "logistics"]
 runs: 2
 max_turns: 15
 timeout_seconds: 600
-allowed_tools: ["Skill", "mcp__plugin_delivapp_delivapp-analytics__*"]
+allowed_tools: ["Skill", "mcp__plugin_delivapp_delivapp__*"]
 ---
 
 כמה עלו לנו השליחים בשבוע שעבר, וכמה שעות הם עבדו?

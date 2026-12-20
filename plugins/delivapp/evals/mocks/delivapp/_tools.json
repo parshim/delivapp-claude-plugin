@@ -580,6 +580,188 @@
           "reason"
         ]
       }
+    },
+    {
+      "name": "analytics_whoami",
+      "description": "Call this first. Returns the user, their roles, the data scope every query is pinned to (account / territory / depot — fixed by the token, cannot be widened), the account's local TODAY, time zone and week start (used by period presets), language, country and currency. Dates in all other tools are the account's local days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "analytics_get_catalog",
+      "description": "The analytics catalogue as text: every metric and dimension grouped by entity. Read it once per conversation. All metrics of one analytics_query must come from one entity; a dimension can only be combined with the entities it is listed under. Pass entity to get one section only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional entity name, e.g. MarketplaceOrder."
+          }
+        }
+      }
+    },
+    {
+      "name": "analytics_get_dashboard",
+      "description": "Without dashboardId: the dashboards the user can see (id, title, description). With dashboardId: its widgets as ready-made queries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dashboardId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "analytics_get_dimension_values",
+      "description": "The values a filterable dimension really has in the user's data over a period (default last_90_days): raw value plus label. Use the raw value in analytics_query filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "dimension"
+        ]
+      }
+    },
+    {
+      "name": "analytics_query",
+      "description": "Numbers for one or more metrics of ONE entity over a period, optionally split by dimensions. Take keys from the catalogue. Period: a preset (today, yesterday, last_7_days, last_30_days, last_90_days, this_week, last_week, this_month, last_month, this_year) OR from/to, both inclusive, yyyy-MM-dd, in the account's local days. Prefer one query grouped by a dimension over many filtered queries. Rows are capped (default 50, max 500). percent metrics are returned as 0-100.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Metric keys, 1..12, all from the same entity."
+          },
+          "dimensions": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Dimension keys, 0..4, at most one time dimension."
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timeGrain": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "day | week | month. Only with a time dimension."
+          },
+          "filters": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimension": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "dimension",
+                "values"
+              ]
+            }
+          },
+          "sortBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sortDirection": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "compareWithPreviousPeriod": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "true = also return the immediately preceding period of the same length (totals get delta and deltaPct)."
+          },
+          "dateBasis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "creation (default) | delivery."
+          }
+        },
+        "required": [
+          "metrics"
+        ]
+      }
     }
   ]
 }

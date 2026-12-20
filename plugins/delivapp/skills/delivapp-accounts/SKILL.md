@@ -13,29 +13,27 @@ and there is no tool that does it.
 ## Which account is this
 
 1. Call `config_whoami`: the account is `restaurant`, the user is `displayName`.
-2. For numbers, `analytics_whoami` too: its account is `dataScope.restaurant`.
-3. Tell the merchant in one line: "You are connected to *<account>* as *<user>*."
+2. Tell the merchant in one line: "You are connected to *<account>* as *<user>*."
 
-The two DelivApp connections (settings and reports) are signed in **separately**. If the two accounts differ, say
-so plainly, change nothing, and help them sign the other one in again (below).
+Settings, the website and reports share one DelivApp connection and one sign-in, so they are always the same
+account. If `config_whoami` is refused (the user has no access to settings), `analytics_whoami` names the account
+too: `dataScope.restaurant`.
 
 ## Switching to another account
 
 Tell the merchant, in their language:
 
-1. Sign out of DelivApp and sign in again, in **both** DelivApp connections:
-   - **Claude Code:** run `/mcp`, choose the DelivApp settings server (`delivapp-config`), then
-     **Re-authenticate** (or **Clear authentication**, then **Authenticate**). Then the same for the reports
-     server (`delivapp-analytics`).
-   - **Claude app or claude.ai:** Settings → Connectors: disconnect the DelivApp connections and connect them
-     again.
+1. Sign out of DelivApp and sign in again:
+   - **Claude Code:** run `/mcp`, choose the DelivApp server (`delivapp`), then **Re-authenticate** (or
+     **Clear authentication**, then **Authenticate**).
+   - **Claude app or claude.ai:** Settings → Connectors: disconnect DelivApp and connect it again.
 2. On DelivApp's sign-in page, enter the other account's user name as `user@account` and its password. The
    password goes only on that page: never ask for it here, and never type it anywhere.
 3. Come back to the conversation and say it is done.
 
 Then check it took:
-- Call `config_whoami` and `analytics_whoami` again. Both must show the new account.
-- If one still shows the old account, that connection was not signed in again: name it and repeat step 1 for it.
+- Call `config_whoami` again. It must show the new account; if it still shows the old one, the sign-in did not
+  happen: repeat step 1.
 - Say which account you are now working in before doing anything else.
 
 ## After a switch

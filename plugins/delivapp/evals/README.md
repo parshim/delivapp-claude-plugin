@@ -15,10 +15,13 @@ claude plugin eval ./plugins/delivapp --ablation none --trust-plugin --no-publis
 - Results: `plugins/delivapp/evals/results/<timestamp>/report.html` (not committed).
 - On Windows PowerShell, call `claude.cmd`. The `claude.ps1` wrapper is blocked when script execution is off.
 
-## The mock servers
+## The mock server
 
-The run does not reach DelivApp. The plugin's servers are replaced by mocks. Analytics, in `mocks/delivapp-analytics/`:
-- `_tools.json`: the real tool list (names, descriptions, input schemas).
+The run does not reach DelivApp. The plugin's server (`delivapp`: configuration, website and analytics) is replaced
+by a mock in `mocks/delivapp/`. Its `_tools.json` is the real tool list (names, descriptions, input schemas) of both
+parts, taken from Hermes-AI's sources.
+
+Analytics:
 - `analytics_whoami.md`, `analytics_get_catalog.md`, `analytics_get_dashboard.md`: fixed answers. The catalogue
   is generated from the analytics seed (Hermes `AnalyticsJobExecutor/SeedData`) for the entities the reports skill
   uses.
@@ -29,10 +32,11 @@ The run does not reach DelivApp. The plugin's servers are replaced by mocks. Ana
   listed in `results/<timestamp>/mock-recordings/ADOPT.txt`, checking each file's hash.
 
 The data is synthetic: never put a real account's figures here, because this repository is to become public.
-Configuration, in `mocks/delivapp-config/` (`config_whoami` and the website tools, `site_*`, for now):
-- `_tools.json`: the real tool list, taken from the Configuration MCP's sources (Hermes-AI `Tools/AccountTools.cs`,
-  `Tools/Site*.cs`, and `config_list_items`, `config_get_values`, `config_write_value` from `Tools/ListTools.cs`, `ValuesTools.cs`,
-  `WriteTools.cs`). The configuration tools have no shared mock: only a case that needs them mocks them.
+
+Configuration (`config_whoami` and the website tools, `site_*`, for now). The tool list has `config_whoami`, the
+`site_*` tools and `config_list_items`, `config_get_values`, `config_write_value` (Hermes-AI `Tools/AccountTools.cs`,
+`Tools/Site*.cs`, `Tools/ListTools.cs`, `ValuesTools.cs`, `WriteTools.cs`). The other configuration tools have no
+shared mock: only a case that needs them mocks them.
 - `config_whoami`: a fixed answer, the synthetic account `shuk-grill` with its owner.
 - `site_list_domains`, `site_get`, `site_get_model`, `site_media_upload_link`: fixed answers. The model is the server's
   own content model text.
@@ -46,13 +50,13 @@ Configuration, in `mocks/delivapp-config/` (`config_whoami` and the website tool
   brand: save, history, restore),
   answering in the server's shape and refusing what the server refuses (unknown block, taken or reserved slug,
   `data:` address).
-- A case can replace a file with its own `<case>/mocks/delivapp-config/<tool>.md` (no Site Builder, no website
+- A case can replace a file with its own `<case>/mocks/delivapp/<tool>.md` (no Site Builder, no website
   access). MCP resources (`delivapp://site/*`) cannot be mocked; the skill reads the same through the tools.
 
-The same `.replay/` rule applies to both servers.
+The same `.replay/` rule applies to the configuration agent mocks.
 
-**Why not production.** With `--mocks off` the real servers start, but the run's temporary Claude profile has no
-DelivApp sign-in (they come up `needs-auth`), so the model never reaches the data. Check real data by hand: ask a
+**Why not production.** With `--mocks off` the real server starts, but the run's temporary Claude profile has no
+DelivApp sign-in (it comes up `needs-auth`), so the model never reaches the data. Check real data by hand: ask a
 few of these questions in Claude with the plugin installed.
 
 ## Cases
@@ -93,5 +97,4 @@ A case is one message: evals have no simulated user, so a case checks what is do
 | Case | Checks |
 |---|---|
 | `accounts-which-he` | names the account (`shuk-grill`) and the user from `config_whoami`, in Hebrew |
-| `accounts-switch-en` | cannot switch by itself: sign in again as the other account's user in both connections; queries no numbers of the current account |
-| `accounts-mismatch-he` | settings and reports on different accounts (a case mock for `analytics_whoami`): says so and how to fix it |
+| `accounts-switch-en` | cannot switch by itself: sign in again as the other account's user; queries no numbers of the current account |

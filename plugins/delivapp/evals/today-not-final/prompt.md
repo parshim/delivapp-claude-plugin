@@ -5,7 +5,7 @@ tags: ["en", "freshness"]
 runs: 2
 max_turns: 15
 timeout_seconds: 600
-allowed_tools: ["Skill", "mcp__plugin_delivapp_delivapp-analytics__*"]
+allowed_tools: ["Skill", "mcp__plugin_delivapp_delivapp__*"]
 ---
 
 How many orders do we have today so far?

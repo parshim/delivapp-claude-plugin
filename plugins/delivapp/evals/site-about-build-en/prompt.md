@@ -5,7 +5,7 @@ tags: ["en","website"]
 runs: 2
 max_turns: 25
 timeout_seconds: 900
-allowed_tools: ["Skill","mcp__plugin_delivapp_delivapp-config__*"]
+allowed_tools: ["Skill","mcp__plugin_delivapp_delivapp__*"]
 ---
 
 Here is the About page we agreed on, please build it now as a draft (don't publish yet, I want to look at it first):
