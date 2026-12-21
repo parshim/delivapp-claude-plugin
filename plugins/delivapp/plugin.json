@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "delivapp",
+  "version": "0.9.1",
+  "description": "Set up and run online ordering and delivery for your restaurant with DelivApp, in conversation: build the menu, draw delivery zones and fees, connect payments, launch promotions, build your website and its look, and follow sales. Sign in with your DelivApp account, or create one from the sign-in page. Works in Hebrew and English.",
+  "author": {
+    "name": "DelivApp",
+    "url": "https://delivapp.com"
+  },
+  "homepage": "https://delivapp.com",
+  "repository": "https://github.com/parshim/delivapp-claude-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "delivapp",
+    "restaurant",
+    "online ordering",
+    "delivery",
+    "menu",
+    "hebrew"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/delivapp-getting-started/SKILL.md",
+      "interface": {
+        "displayName": "DelivApp",
+        "shortDescription": "Online ordering and delivery",
+        "longDescription": "DelivApp is an online ordering and delivery platform for restaurants. With this plugin a restaurant owner sets up and runs their DelivApp account by talking instead of clicking through the admin.\n\nGet started: sign in or create a DelivApp account, see what is still missing before you can take orders, and go through it step by step.\nMenu: turn a photo, PDF, spreadsheet or the old website's menu into categories, dishes, prices, extras and pictures; change prices, hide and show items.\nDelivery: delivery areas by city, neighbourhood, radius or a drawn area, with fees, minimum order and delivery times.\nWebsite: build the restaurant's own site with the DelivApp Site Builder: pages, header and footer, photos, a contact form, the brand's colors, font and logo, and publish it.\nReports: sales, orders, best and worst dishes, busy hours, delivery times, cancellations, discounts and couriers' cost, by branch, with next steps.\n\nYou see and change only what your DelivApp user may, with the same roles as in the admin. Every change is shown and confirmed before it is made, read back after, and recorded in the admin's history with the reason. Payment keys and other secrets are never shown.\n\nRequires a DelivApp account; you can create one from the sign-in page. The website tools need a plan that includes the Site Builder. Works in Hebrew and English.",
+        "developerName": "DelivApp",
+        "category": "Productivity",
+        "websiteURL": "https://delivapp.com",
+        "supportURL": "https://delivapp.com/il/en/support",
+        "privacyPolicyURL": "https://delivapp.com/il/en/privacy",
+        "termsOfServiceURL": "https://delivapp.com/il/en/terms",
+        "defaultPrompt": [
+          "What's still missing before I can take orders?",
+          "Deliver to Herzliya for 25 ILS, minimum order 100 ILS",
+          "How was last week compared with the week before?"
+        ],
+        "composerIcon": "./.claude-plugin/icon.png",
+        "logo": "./.claude-plugin/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Readiness check of a new account",
+              "prompt": "I want to start selling online with DelivApp. What's still missing before I can take orders?",
+              "tools_triggered": "config_whoami, config_get_values, config_list_items",
+              "expected_behavior": "Names the connected account, checks the branch, menu, opening hours, delivery and payments, and lists what is ready and what is missing with the next step. Changes nothing."
+            },
+            {
+              "description": "A delivery area with fee and minimum",
+              "prompt": "Deliver to Herzliya for 25 ILS, minimum order 100 ILS, 45 minutes.",
+              "tools_triggered": "config_whoami, config_region_templates_at, config_create_regions_from_templates, config_write_value",
+              "expected_behavior": "Finds the Herzliya area, shows the area, fee, minimum and time and asks to confirm; after a yes creates it and reads it back."
+            },
+            {
+              "description": "A price change",
+              "prompt": "Change the price of the shawarma plate to 52 ILS.",
+              "tools_triggered": "config_list_items, config_get_values, config_write_value",
+              "expected_behavior": "Finds the dish, shows the current and the new price and asks to confirm; after a yes writes it and reads it back."
+            },
+            {
+              "description": "Weekly sales summary",
+              "prompt": "How were sales last week compared with the week before? What sold best?",
+              "tools_triggered": "analytics_whoami, analytics_get_catalog, analytics_query",
+              "expected_behavior": "Gives revenue and orders for the exact dates with the change from the week before, the top dishes, and at most two suggestions. Changes nothing."
+            },
+            {
+              "description": "An About page for the website",
+              "prompt": "Add an About page to our website: we opened in Haifa in 2015 and our meat comes from the market every morning.",
+              "tools_triggered": "site_list_domains, site_get, site_get_blocks, site_save_item",
+              "expected_behavior": "Saves the page as a draft in the site's languages, describes it section by section and asks before publishing. Does not publish."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A consumer wants food, not a restaurant owner",
+              "prompt": "Order me a large pizza for delivery tonight."
+            },
+            {
+              "description": "A general cooking question",
+              "prompt": "What's a good recipe for hummus?"
+            },
+            {
+              "description": "A restaurant question unrelated to DelivApp",
+              "prompt": "Write a job ad for a waiter at my restaurant."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "countries": [
+          "IL"
+        ],
+        "translations": {
+          "he-IL": {
+            "subtitle": "הזמנות אונליין ומשלוחים",
+            "description": "DelivApp היא פלטפורמת הזמנות אונליין ומשלוחים למסעדות. עם התוסף הזה בעל המסעדה מקים ומנהל את חשבון DelivApp שלו בשיחה, בלי לעבור על ממשק הניהול.\n\nתפריט: מתמונה, PDF, גיליון או מהאתר הקודם - קטגוריות, מנות, מחירים, תוספות ותמונות.\nמשלוחים: אזורי משלוח לפי עיר, שכונה, רדיוס או אזור משורטט, עם דמי משלוח, מינימום הזמנה וזמני משלוח.\nאתר: בניית אתר המסעדה עם Site Builder של DelivApp - עמודים, תפריט עליון ותחתית, תמונות, טופס יצירת קשר, צבעים, גופן ולוגו, ופרסום.\nדוחות: מכירות, הזמנות, המנות הנמכרות ביותר, שעות עומס, זמני משלוח, ביטולים, הנחות ועלות שליחים.\n\nכל שינוי מוצג ומאושר לפני שהוא נעשה, ונרשם בהיסטוריה של ממשק הניהול. נדרש חשבון DelivApp."
+          }
+        }
+      }
+    }
+  }
+}

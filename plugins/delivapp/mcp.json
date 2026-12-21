@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "delivapp": {
+      "type": "streamable-http",
+      "url": "https://ai.delivapp.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.delivapp.com/auth/oauth2/authorize",
+            "tokenUrl": "https://api.delivapp.com/auth/oauth2/token",
+            "registrationUrl": "https://api.delivapp.com/auth/oauth2/clients",
+            "client": { "mode": "dcr" },
+            "resource": "https://ai.delivapp.com/mcp",
+            "defaultScopes": ["config:read", "config:write", "site:read", "site:write", "analytics:read"]
+          }
+        }
+      }
+    }
+  }
+}
