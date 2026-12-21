@@ -1,12 +1,14 @@
 {
   "name": "delivapp",
   "description": "Set up and run online ordering and delivery for your restaurant with DelivApp, in conversation: build the menu, draw delivery zones and fees, connect payments, launch promotions, build your website and its look, and follow sales. Sign in with your DelivApp account, or create one from the sign-in page. Works in Hebrew and English.",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "author": {
     "name": "DelivApp"
   },
   "homepage": "https://delivapp.com",
   "repository": "https://github.com/parshim/delivapp-claude-plugin",
+  "privacyPolicyUrl": "https://delivapp.com/il/en/privacy",
+  "termsOfServiceUrl": "https://delivapp.com/il/en/terms",
   "keywords": [
     "delivapp",
     "restaurant",
@@ -15,5 +17,6 @@
     "menu",
     "hebrew"
   ],
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": ".claude-plugin/icon.png"
 }
