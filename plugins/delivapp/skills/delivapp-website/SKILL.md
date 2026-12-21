@@ -79,10 +79,16 @@ on the site.
   (the menu pages). A single-restaurant site can leave `business` as `"auto"`.
 - **Links:** to another page of the site `{kind: "page", pageId}`, to the menu `{kind: "system", route: "menu"}`,
   to call `{kind: "phone", value}`, to WhatsApp `{kind: "whatsapp", value}`.
-- **Photos and videos:** `site_media_upload_link`, then POST each file from your code sandbox, and put the returned
-  `media` into the block as is. A dish photo already in the menu may be reused by its address. Never a `data:`
-  address. If the upload is blocked, tell the merchant what the tool says (allow `ai.delivapp.com` for code
-  execution), use what photos you have, and go on.
+- **Photos and videos** go into the site's own media first; put the returned `media` into the block as is:
+  - **on an address** (the merchant's old site, a link they sent): `site_media_import`, one call per file, with
+    the address of the file itself, not of the page it is on. The DelivApp server downloads it, so nothing passes
+    through your sandbox and no setting is needed. Never download it into the sandbox to upload it again.
+  - **a file** (attached by the merchant, made by you): `site_media_upload_link`, then POST each file from your
+    code sandbox. If the upload is blocked, tell the merchant what the tool says (allow `ai.delivapp.com` for code
+    execution), use what photos you have, and go on.
+
+  A dish photo already in the menu may be reused by its address. Never a `data:` address. A file the import
+  refuses is skipped: say which one and go on.
 - **A form:** `notifyEmails` is the merchant's email; confirm it. Name the form (`name`) so its messages are
   recognisable in the admin.
 - **Header and footer:** a page shows the site's standard ones unless told otherwise. A custom header is one menu
@@ -103,7 +109,7 @@ Everything above changes a draft. Visitors see a page only when it is published,
   (square 512×512, logo on a solid background — a white logo alone is invisible on light browser tabs), share
   image (1200×630), page SEO title/description per language **and** brand `defaultSeo`/`seoTags` so menu and
   dish pages do not fall back to nothing, form `notifyEmails`, category photos (tiles otherwise show placeholder
-  icons), and photos re-hosted through `site_media_upload_link` rather than hotlinked from the merchant's old
+  icons), and photos re-hosted through `site_media_import` rather than hotlinked from the merchant's old
   site. Also audit unset brand color tokens: fine-tuning tokens left unset do not reliably follow the main
   color and can render white-on-white (e.g. the bottom-bar action button); propose exact values and save only
   after a yes, since brand saves go live at once. Check the brand's `config.defaultLocation` (the site's map
@@ -130,7 +136,8 @@ minute. Say so whenever you change it.
    on a light one; say if you change it too.
 4. Tell what changed, from what to what, that it is live on every site of the account, and that it can be put back.
 
-- **Logo, icon, link preview picture:** `site_media_upload_link`, then put the returned `media` into `config.logo`,
+- **Logo, icon, link preview picture:** `site_media_import` for a file on an address (the old site's logo),
+  `site_media_upload_link` for a file you have, then put the returned `media` into `config.logo`,
   `config.favicon` or `config.shareImage`. The logo may be an SVG or a PNG with a transparent background; the icon
   is a square PNG of 512 × 512; the preview picture a 1200 × 630 JPEG or PNG. Never an SVG for the icon or the
   preview.

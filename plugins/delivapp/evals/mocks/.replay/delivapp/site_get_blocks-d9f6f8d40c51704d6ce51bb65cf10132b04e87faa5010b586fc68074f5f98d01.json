@@ -1,0 +1,9 @@
+{
+  "input": {
+    "type": "form"
+  },
+  "output": "{\"type\": \"form\", \"v\": 1, \"allowedIn\": [\"page\", \"footer\"], \"slots\": [], \"fields\": {\"title\": \"localized text\", \"text\": \"localized text\", \"fields\": \"list\", \"consent\": \"object {enabled:toggle, label:text localized, linkLabel:text localized, link:link, required:toggle}\", \"submitLabel\": \"text localized required\", \"successMessage\": \"text localized required\", \"name\": \"text required\", \"notifyEmails\": \"list\", \"preset\": \"select [contact|events|franchise|jobs]\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T08:57:39.865Z",
+  "model": null
+}

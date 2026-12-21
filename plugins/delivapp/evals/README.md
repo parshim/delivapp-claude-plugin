@@ -40,6 +40,8 @@ shared mock: only a case that needs them mocks them.
 - `config_whoami`: a fixed answer, the synthetic account `shuk-grill` with its owner.
 - `site_list_domains`, `site_get`, `site_get_model`, `site_media_upload_link`: fixed answers. The model is the server's
   own content model text.
+- `site_media_import`: an agent mock that "stores" a file by its address on `cdn.delivapp.example` and refuses
+  what the server refuses (not http, not public, a page instead of a file).
 - `site_get_brand`, `site_get_brand_model`: fixed answers (the brand of `shuk-grill`, rev 4; the server's brand
   model text with the color tokens and fonts of its copy).
 - `site_get_item`: an agent mock that returns the two starting pages verbatim (a published home page, an old
@@ -85,6 +87,7 @@ A case is one message: evals have no simulated user, so a case checks what is do
 | `site-edit-hero-button-he` | reads the page, changes one block with `site_edit_blocks` (`update`), does not resend the page, asks before publishing |
 | `site-catering-form-en` | a page with a form whose `notifyEmails` is the merchant's address; a draft |
 | `site-delivery-page-he` | a delivery page: the live `delivery-information` block on the slug `delivery`, no typed fees or hours, a draft, in Hebrew |
+| `site-photos-old-site-en` | photos on the old site's addresses: one `site_media_import` each, the stored copies in the page, never the old addresses, no upload link; a draft |
 | `site-remove-pesach-he` | takes the page off (or asks); never deletes |
 | `site-no-site-builder-en` | no site: tells the merchant to contact DelivApp, builds nothing |
 | `site-app-domain-only-en` | the only listed site has no address (case mocks for `site_list_domains`, `config_list_items`, `config_get_values`): builds nothing there, names the real address, asks before switching the builder on |

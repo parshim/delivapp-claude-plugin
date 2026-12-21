@@ -1,0 +1,9 @@
+{
+  "input": {
+    "type": "rich-text"
+  },
+  "output": "{\"type\": \"rich-text\", \"v\": 1, \"allowedIn\": [\"page\", \"header\", \"footer\"], \"slots\": [], \"fields\": {\"content\": \"richText required\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T08:51:17.215Z",
+  "model": null
+}

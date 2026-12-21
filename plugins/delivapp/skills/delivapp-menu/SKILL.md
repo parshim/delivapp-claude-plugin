@@ -53,9 +53,17 @@ conversation restarts, list what exists before creating anything, so nothing is 
 ## Pictures
 
 A picture goes to its dish (`menu.product.images`), category (`menu.category.image`) or the logo
-(`menu.business.logo`) through `config_image_upload_link`, after the item exists. If the upload is blocked, tell
-the merchant what the tool says (allow `ai.delivapp.com` for code execution, or upload in the admin) and go on
-with the rest of the menu.
+(`menu.business.logo`), after the item exists. How depends on where the picture is:
+- **It has an address** (the merchant's old site or online menu, a link they sent): `config_image_import` with
+  that address. The DelivApp server downloads it itself, so nothing passes through your sandbox and no setting is
+  needed. Give the address of the picture itself, not of the page it is on. Never download it into the sandbox to
+  upload it again.
+- **It is a file** (a photo the merchant attached, a picture you cut out of their PDF): `config_image_upload_link`.
+  If the upload is blocked, tell the merchant what the tool says (allow `ai.delivapp.com` for code execution, or
+  upload in the admin) and go on with the rest of the menu.
+
+A picture the import refuses (the address does not open, is not public, or is not a picture) is skipped: say which
+dish is left without one and go on.
 
 ## Rules for every change
 

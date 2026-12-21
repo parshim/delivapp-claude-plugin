@@ -254,7 +254,7 @@
     },
     {
       "name": "site_media_upload_link",
-      "description": "Upload a photo, video, logo or font FILE for a website's pages or its brand. Returns a link valid for 10 minutes; POST the file to it from your code sandbox: curl -sS -F file=@\"hero.jpg\" \"<uploadUrl>\". The answer of that POST is JSON: written: true and media — a MediaRef { image, image_settings } to put as is into a media prop (image.image, hero.image, seo.og_image…) with site_edit_blocks or site_save_item, or into the brand's config.logo / favicon / shareImage with site_save_brand (a font: its media.image address into config.fonts); otherwise error and message. JPEG, PNG, WebP or GIF up to 10 MB; MP4 or WebM up to 50 MB; SVG up to 1 MB (a logo; never the icon or the share picture); WOFF2, WOFF, TTF or OTF fonts up to 5 MB. An SVG or a font is kept exactly as uploaded. A link may be used for several files, one POST each. Never put a data: address into a page or the brand: it is refused. If the POST never reaches the server (curl: Could not resolve host, connection refused or timed out, or a 403 from the sandbox's proxy saying the host is not allowed), the sandbox's network does not allow ai.delivapp.com. Do not retry and do not call it a DelivApp error. Tell the user exactly this: ai.delivapp.com has to be added to the domains allowed for code execution, in Claude's settings under Capabilities (on a Team or Enterprise plan the organisation's admin sets it, once for everyone); after adding it, ask you again in this chat, and if the upload is still blocked, in a new chat, since the setting may apply only to new conversations. Meanwhile the picture can be uploaded in the admin.",
+      "description": "Upload a photo, video, logo or font FILE for a website's pages or its brand. Returns a link valid for 10 minutes; POST the file to it from your code sandbox: curl -sS -F file=@\"hero.jpg\" \"<uploadUrl>\". The answer of that POST is JSON: written: true and media — a MediaRef { image, image_settings } to put as is into a media prop (image.image, hero.image, seo.og_image…) with site_edit_blocks or site_save_item, or into the brand's config.logo / favicon / shareImage with site_save_brand (a font: its media.image address into config.fonts); otherwise error and message. JPEG, PNG, WebP or GIF up to 10 MB; MP4 or WebM up to 50 MB; SVG up to 1 MB (a logo; never the icon or the share picture); WOFF2, WOFF, TTF or OTF fonts up to 5 MB. An SVG or a font is kept exactly as uploaded. A link may be used for several files, one POST each. Never put a data: address into a page or the brand: it is refused. If the POST never reaches the server (curl: Could not resolve host, connection refused or timed out, or a 403 from the sandbox's proxy saying the host is not allowed), the sandbox's network does not allow ai.delivapp.com. Do not retry and do not call it a DelivApp error. Tell the user exactly this: ai.delivapp.com has to be added to the domains allowed for code execution, in Claude's settings under Capabilities (on a Team or Enterprise plan the organisation's admin sets it, once for everyone); after adding it, ask you again in this chat, and if the upload is still blocked, in a new chat, since the setting may apply only to new conversations. Meanwhile the picture can be uploaded in the admin. A file already on a public address is brought with site_media_import instead.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -265,6 +265,27 @@
         },
         "required": [
           "domainId"
+        ]
+      }
+    },
+    {
+      "name": "site_media_import",
+      "description": "Store a photo, video, logo or font that is already on a public web address (the merchant's old site, a CDN) in the website's media: the DelivApp server downloads it itself, so nothing passes through your sandbox and its network settings do not matter. Use this rather than site_media_upload_link for anything that has an address; keep the upload link for files you have (attached by the user, made by you). The answer is the same as an upload's: written: true and media - a MediaRef to put as is into a media prop or the brand - otherwise written: false, error and message (an address that does not open, is not public, or is not a JPEG, PNG, WebP, GIF, MP4, WebM, SVG or font file). Same limits as an upload. One file per call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "description": "The site: an id from site_list_domains.",
+            "type": "string"
+          },
+          "url": {
+            "description": "The file's public address, http(s)://…, as it opens in a browser (the image itself, not the page it is on).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domainId",
+          "url"
         ]
       }
     },

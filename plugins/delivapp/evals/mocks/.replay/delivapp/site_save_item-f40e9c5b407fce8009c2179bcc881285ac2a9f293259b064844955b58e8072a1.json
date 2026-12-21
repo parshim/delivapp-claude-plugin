@@ -1,0 +1,90 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "dryRun": true,
+    "item": {
+      "kind": "page",
+      "title": {
+        "he": "אודות",
+        "en": "About"
+      },
+      "slug": "about",
+      "seo": {
+        "title": {
+          "he": "הסיפור שלנו — שוק גריל",
+          "en": "Our story — Shuk Grill"
+        }
+      },
+      "settings": {
+        "header": {
+          "mode": "default"
+        },
+        "footer": {
+          "mode": "default"
+        }
+      },
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "intro",
+            "props": {
+              "decoration": "none",
+              "title": {
+                "he": "הסיפור שלנו",
+                "en": "Our story"
+              },
+              "titleLevel": "h1",
+              "text": {
+                "he": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "פתחנו דוכן קטן בשוק תלפיות בחיפה ב-2015, ואת הסניף בתל אביב ב-2021. הבשר שלנו מגיע מהשוק בכל בוקר, והתבלינים שלנו – שלנו."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "en": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "We opened a small stall in Haifa's Talpiot market in 2015 and our Tel Aviv branch in 2021. Our meat comes from the market every morning and the spices are our own."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "buttons": [
+                {
+                  "label": {
+                    "he": "לתפריט",
+                    "en": "See the menu"
+                  },
+                  "link": {
+                    "kind": "system",
+                    "route": "menu"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "output": "{\"done\":false,\"dryRun\":true,\"version\":\"9a4f1c2e7d3b\",\"items\":[{\"id\":\"3f8a2c1e-7b4d-4e9a-9c0f-5d6e7a8b9c10\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":1}],\"removed\":[],\"assignedIds\":{\"item\":\"3f8a2c1e-7b4d-4e9a-9c0f-5d6e7a8b9c10\"},\"addedBlockIds\":[],\"hint\":\"Checked; nothing was saved.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T08:50:36.863Z",
+  "model": null
+}

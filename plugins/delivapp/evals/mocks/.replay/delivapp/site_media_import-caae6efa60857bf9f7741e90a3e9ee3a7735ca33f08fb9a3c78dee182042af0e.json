@@ -1,0 +1,10 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "url": "https://www.shukgrill-old.example/images/grill-fire.jpg"
+  },
+  "output": "{\"written\":true,\"domainId\":\"7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d\",\"media\":{\"image\":\"https://cdn.delivapp.example/media/image/upload/v1766300000/site/7c1e4b2a/grill-fire.jpg\",\"image_settings\":{\"crop_mode\":0,\"gravity_mode\":10,\"quality\":80,\"quality_mode\":0}}}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T09:01:47.227Z",
+  "model": null
+}

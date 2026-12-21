@@ -1,0 +1,9 @@
+{
+  "input": {
+    "type": "gallery"
+  },
+  "output": "{\"type\": \"gallery\", \"v\": 1, \"allowedIn\": [\"page\", \"footer\"], \"slots\": [], \"fields\": {\"images\": \"list\", \"initialCount\": \"number\", \"moreLabel\": \"text localized\", \"lightbox\": \"toggle\"}, \"defaultProps\": \"a block's props left out take its defaults\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T09:01:40.063Z",
+  "model": null
+}

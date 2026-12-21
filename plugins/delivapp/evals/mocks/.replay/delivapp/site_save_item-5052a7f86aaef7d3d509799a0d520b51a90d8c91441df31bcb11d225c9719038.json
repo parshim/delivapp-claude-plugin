@@ -1,0 +1,93 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "dryRun": true,
+    "item": {
+      "kind": "page",
+      "title": {
+        "he": "האוכל שלנו",
+        "en": "Our food"
+      },
+      "slug": "food",
+      "settings": {
+        "header": {
+          "mode": "default"
+        },
+        "footer": {
+          "mode": "default"
+        }
+      },
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "heading",
+            "props": {
+              "text": {
+                "he": "האוכל שלנו",
+                "en": "Our food"
+              }
+            }
+          },
+          {
+            "type": "gallery",
+            "props": {
+              "lightbox": true,
+              "images": [
+                {
+                  "image": {
+                    "image": "https://cdn.delivapp.example/media/image/upload/v1766300000/site/7c1e4b2a/skewers.jpg",
+                    "image_settings": {
+                      "crop_mode": 0,
+                      "gravity_mode": 10,
+                      "quality": 80,
+                      "quality_mode": 0
+                    }
+                  },
+                  "alt": {
+                    "he": "שיפודים על האש",
+                    "en": "Grilled skewers"
+                  }
+                },
+                {
+                  "image": {
+                    "image": "https://cdn.delivapp.example/media/image/upload/v1766300000/site/7c1e4b2a/hummus-plate.jpg",
+                    "image_settings": {
+                      "crop_mode": 0,
+                      "gravity_mode": 10,
+                      "quality": 80,
+                      "quality_mode": 0
+                    }
+                  },
+                  "alt": {
+                    "he": "צלחת חומוס",
+                    "en": "Hummus plate"
+                  }
+                },
+                {
+                  "image": {
+                    "image": "https://cdn.delivapp.example/media/image/upload/v1766300000/site/7c1e4b2a/grill-fire.jpg",
+                    "image_settings": {
+                      "crop_mode": 0,
+                      "gravity_mode": 10,
+                      "quality": 80,
+                      "quality_mode": 0
+                    }
+                  },
+                  "alt": {
+                    "he": "אש בגריל",
+                    "en": "Fire on the grill"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "output": "{\"done\":false,\"dryRun\":true,\"version\":\"3f9a0c7b2e18\",\"items\":[{\"id\":\"9d4e2f61-7a3b-4c08-b5e2-6f1a8d0c3b97\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":2}],\"removed\":[],\"assignedIds\":{\"item\":\"9d4e2f61-7a3b-4c08-b5e2-6f1a8d0c3b97\"},\"hint\":\"Checked; nothing was saved.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T09:01:59.250Z",
+  "model": null
+}

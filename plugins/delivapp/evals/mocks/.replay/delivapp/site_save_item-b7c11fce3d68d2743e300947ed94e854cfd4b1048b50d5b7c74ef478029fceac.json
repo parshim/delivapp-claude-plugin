@@ -1,0 +1,148 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "dryRun": true,
+    "item": {
+      "kind": "page",
+      "title": {
+        "he": "קייטרינג",
+        "en": "Catering"
+      },
+      "slug": "catering",
+      "is_home": false,
+      "seo": {
+        "title": {
+          "he": "קייטרינג לאירועים — שוק גריל",
+          "en": "Event Catering — Shuk Grill"
+        },
+        "description": {
+          "he": "שוק גריל מקייטרת אירועים בתל אביב ובחיפה. השאירו פרטים ונחזור אליכם.",
+          "en": "Shuk Grill caters events in Tel Aviv and Haifa. Leave your details and we'll get back to you."
+        }
+      },
+      "settings": {
+        "header": {
+          "mode": "default"
+        },
+        "footer": {
+          "mode": "default"
+        }
+      },
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "intro",
+            "props": {
+              "title": {
+                "he": "קייטרינג לאירועים",
+                "en": "Event Catering"
+              },
+              "titleLevel": "h1",
+              "text": {
+                "he": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "center"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "אנחנו מקייטרים אירועים בתל אביב ובחיפה."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "en": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "center"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "We cater events in Tel Aviv and Haifa."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "type": "form",
+            "props": {
+              "preset": "events",
+              "name": "Catering inquiries",
+              "title": {
+                "he": "בקשה להצעת מחיר לאירוע",
+                "en": "Event inquiry"
+              },
+              "fields": [
+                {
+                  "id": "name",
+                  "type": "text",
+                  "label": {
+                    "he": "שם",
+                    "en": "Name"
+                  },
+                  "required": true
+                },
+                {
+                  "id": "phone",
+                  "type": "phone",
+                  "label": {
+                    "he": "טלפון",
+                    "en": "Phone"
+                  },
+                  "required": true
+                },
+                {
+                  "id": "event_date",
+                  "type": "date",
+                  "label": {
+                    "he": "תאריך האירוע",
+                    "en": "Event date"
+                  },
+                  "required": true
+                },
+                {
+                  "id": "guests",
+                  "type": "number",
+                  "label": {
+                    "he": "מספר אורחים",
+                    "en": "Number of guests"
+                  },
+                  "required": true
+                }
+              ],
+              "submitLabel": {
+                "he": "שליחה",
+                "en": "Send"
+              },
+              "successMessage": {
+                "he": "תודה! קיבלנו את הפנייה ונחזור אליכם בהקדם.",
+                "en": "Thank you! We received your inquiry and will get back to you soon."
+              },
+              "notifyEmails": [
+                "events@shukgrill.example"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "output": "{\"done\":false,\"dryRun\":true,\"version\":\"3f9a1c7e0b24\",\"items\":[{\"id\":\"e7d2a9f4-61b3-4c08-9a5e-2b8f0d1c7a36\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":2}],\"removed\":[],\"assignedIds\":{\"item\":\"e7d2a9f4-61b3-4c08-9a5e-2b8f0d1c7a36\"},\"addedBlockIds\":[],\"hint\":\"Checked; nothing was saved.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T08:56:56.527Z",
+  "model": null
+}

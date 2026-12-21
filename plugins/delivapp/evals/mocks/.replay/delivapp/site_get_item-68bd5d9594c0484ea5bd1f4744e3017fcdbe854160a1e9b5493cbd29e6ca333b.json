@@ -1,0 +1,10 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "itemId": "5f6a8b2c-94d1-4e7a-b3c0-2d8e61f09a47"
+  },
+  "output": "{\"id\":\"5f6a8b2c-94d1-4e7a-b3c0-2d8e61f09a47\",\"kind\":\"page\",\"title\":{\"he\":\"אודות\",\"en\":\"About\"},\"slug\":\"about\",\"is_home\":false,\"seo\":{\"title\":{\"he\":\"הסיפור שלנו — שוק גריל\",\"en\":\"Our story — Shuk Grill\"}},\"settings\":{\"header\":{\"mode\":\"default\"},\"footer\":{\"mode\":\"default\"}},\"content\":{\"schemaVersion\":1,\"blocks\":[{\"id\":\"c3a9f1e2-7b4d-4c8a-9e16-5d0b2f7a8e31\",\"type\":\"section\",\"v\":1,\"props\":{\"contentWidth\":\"narrow\"},\"slots\":{\"content\":[{\"id\":\"c3a9f1e2-7b4d-4c8a-9e16-5d0b2f7a8e32\",\"type\":\"heading\",\"v\":1,\"props\":{\"text\":{\"he\":\"הסיפור שלנו\",\"en\":\"Our story\"},\"level\":\"h1\"}},{\"id\":\"c3a9f1e2-7b4d-4c8a-9e16-5d0b2f7a8e33\",\"type\":\"rich-text\",\"v\":1,\"props\":{\"content\":{\"he\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"פתחנו דוכן קטן בשוק תלפיות בחיפה ב-2015, ואת הסניף שלנו בתל אביב ב-2021. הבשר שלנו מגיע מהשוק בכל בוקר, והתבלינים הם שלנו.\"}]}]},\"en\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"We opened a small stall in Haifa's Talpiot market in 2015 and our Tel Aviv branch in 2021. Our meat comes from the market every morning and the spices are our own.\"}]}]}}}},{\"id\":\"c3a9f1e2-7b4d-4c8a-9e16-5d0b2f7a8e34\",\"type\":\"buttons\",\"v\":1,\"props\":{\"items\":[{\"label\":{\"he\":\"לתפריט\",\"en\":\"See the menu\"},\"link\":{\"kind\":\"system\",\"route\":\"menu\"}}]}}]}}]},\"published\":null,\"rev\":1,\"created_at\":\"2026-12-20T10:00:00Z\",\"updated_at\":\"2026-12-20T10:00:00Z\",\"updated_by\":\"owner\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T08:51:54.236Z",
+  "model": null
+}

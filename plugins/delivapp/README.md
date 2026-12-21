@@ -40,9 +40,12 @@ Ask "which account am I in?" at any time.
 
 ## Pictures
 
-To upload a picture from a file, Claude needs `ai.delivapp.com` allowed for code execution, in Claude's settings
-(Capabilities). On a Team or Enterprise plan, the organisation's admin sets it. Without it, upload pictures in the
-DelivApp admin.
+Pictures that are already online (your old site, your online menu, a link you send) need nothing: DelivApp
+copies them from their address.
+
+To upload a picture from a file you attach, Claude needs `ai.delivapp.com` allowed for code execution, in Claude's
+settings (Capabilities). On a Team or Enterprise plan, the organisation's admin sets it. Without it, upload those
+pictures in the DelivApp admin.
 
 ---
 
@@ -75,3 +78,12 @@ Claude עובד על חשבון DelivApp אחד בכל פעם: החשבון שא
 - אפליקציית Claude או claude.ai: Settings ← Connectors ← מנתקים את DelivApp ומחברים מחדש.
 
 אפשר לשאול בכל רגע "באיזה חשבון אני?".
+
+## תמונות
+
+תמונות שכבר נמצאות ברשת (האתר הקודם, התפריט אונליין, קישור ששלחתם) לא דורשות שום הגדרה: DelivApp מעתיק אותן
+מהכתובת שלהן.
+
+כדי להעלות תמונה מקובץ שצירפתם, Claude צריך ש-`ai.delivapp.com` יהיה מותר להרצת קוד, בהגדרות של Claude
+(Capabilities). בתוכנית Team או Enterprise, מנהל הארגון מגדיר את זה. בלי זה, מעלים את התמונות האלה בממשק
+הניהול של DelivApp.

@@ -1,0 +1,39 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "item": {
+      "kind": "page",
+      "title": {
+        "he": "משלוחים",
+        "en": "Delivery"
+      },
+      "slug": "delivery",
+      "seo": {
+        "title": {
+          "he": "משלוחים — שוק גריל",
+          "en": "Delivery — Shuk Grill"
+        },
+        "description": {
+          "he": "דמי משלוח, מינימום הזמנה ושעות המשלוחים של שוק גריל.",
+          "en": "Shuk Grill delivery fees, minimum order and delivery hours."
+        }
+      },
+      "content": [
+        {
+          "type": "delivery-information",
+          "props": {
+            "title": {
+              "he": "משלוחים",
+              "en": "Delivery"
+            },
+            "business": "auto"
+          }
+        }
+      ]
+    }
+  },
+  "output": "{\"done\":true,\"dryRun\":false,\"version\":\"3f9a1c7e2b4d\",\"items\":[{\"id\":\"e7a3f1c2-5b9d-4e8a-9f16-2c4d8b7a6e31\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":1}],\"removed\":[],\"assignedIds\":{\"item\":\"e7a3f1c2-5b9d-4e8a-9f16-2c4d8b7a6e31\"},\"addedBlockIds\":[],\"hint\":\"Saved as a draft; visitors see it after site_publish.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T08:59:03.443Z",
+  "model": null
+}

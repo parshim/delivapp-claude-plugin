@@ -1,0 +1,72 @@
+{
+  "input": {
+    "domainId": "7c1e4b2a-3d5f-4a6b-8c9d-0e1f2a3b4c5d",
+    "dryRun": true,
+    "item": {
+      "kind": "page",
+      "title": {
+        "he": "האוכל שלנו",
+        "en": "Our food"
+      },
+      "slug": "food",
+      "settings": {
+        "header": {
+          "mode": "default"
+        },
+        "footer": {
+          "mode": "default"
+        }
+      },
+      "content": {
+        "schemaVersion": 1,
+        "blocks": [
+          {
+            "type": "gallery",
+            "props": {
+              "lightbox": true,
+              "images": [
+                {
+                  "image": {
+                    "image": "https://cdn.delivapp.example/media/image/upload/v1766300000/site/7c1e4b2a/skewers.jpg",
+                    "image_settings": {
+                      "crop_mode": 0,
+                      "gravity_mode": 10,
+                      "quality": 80,
+                      "quality_mode": 0
+                    }
+                  }
+                },
+                {
+                  "image": {
+                    "image": "https://cdn.delivapp.example/media/image/upload/v1766300000/site/7c1e4b2a/hummus-plate.jpg",
+                    "image_settings": {
+                      "crop_mode": 0,
+                      "gravity_mode": 10,
+                      "quality": 80,
+                      "quality_mode": 0
+                    }
+                  }
+                },
+                {
+                  "image": {
+                    "image": "https://cdn.delivapp.example/media/image/upload/v1766300000/site/7c1e4b2a/grill-fire.jpg",
+                    "image_settings": {
+                      "crop_mode": 0,
+                      "gravity_mode": 10,
+                      "quality": 80,
+                      "quality_mode": 0
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "output": "{\"done\":false,\"dryRun\":true,\"version\":\"9e4d2a7c1f36\",\"items\":[{\"id\":\"c3f9a2d1-6b7e-4f08-9a1d-2e5b8c7f0a14\",\"kind\":\"page\",\"rev\":1,\"published\":false,\"blocks\":1}],\"removed\":[],\"assignedIds\":{\"item\":\"c3f9a2d1-6b7e-4f08-9a1d-2e5b8c7f0a14\"},\"hint\":\"Checked; nothing was saved.\"}",
+  "verdict": "ok",
+  "recordedAt": "2026-12-21T09:02:45.433Z",
+  "model": null
+}
