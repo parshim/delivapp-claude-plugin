@@ -23,7 +23,7 @@ install **delivapp**.
 | `plugins/delivapp/.claude-plugin/plugin.json` | Claude plugin manifest. Bump `version` on every change. |
 | `plugins/delivapp/.mcp.json` | The DelivApp MCP server for Claude: configuration, website and analytics behind one sign-in. |
 | `plugins/delivapp/plugin.json` | OpenAI (ChatGPT, Codex) manifest in the Agent Plugins format: the listing, review test cases and publication under `extensions.com.openai`. Keep `version` equal to Claude's. |
-| `plugins/delivapp/mcp.json` | The same server for OpenAI: `streamable-http` with OAuth and dynamic client registration. |
+| `plugins/delivapp/mcp.json` | The same server for OpenAI: `streamable-http`; OAuth and dynamic client registration use the MCP server's discovery metadata. |
 | `plugins/delivapp/skills/` | Merchant workflows: getting started, menu, delivery, reports, website, accounts. |
 
 The MCP server itself is developed elsewhere. This repository holds only what a Claude user installs.
