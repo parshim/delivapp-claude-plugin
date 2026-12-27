@@ -1,6 +1,8 @@
 {
-  "delivapp": {
-    "type": "http",
-    "url": "https://ai.delivapp.com/mcp"
+  "mcpServers": {
+    "delivapp": {
+      "type": "http",
+      "url": "https://ai.delivapp.com/mcp"
+    }
   }
 }

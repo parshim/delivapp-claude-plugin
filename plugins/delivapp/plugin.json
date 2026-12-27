@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "delivapp",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Set up and run online ordering and delivery for your restaurant with DelivApp, in conversation: build the menu, draw delivery zones and fees, connect payments, launch promotions, build your website and its look, and follow sales. Sign in with your DelivApp account, or create one from the sign-in page. Works in Hebrew and English.",
   "author": {
     "name": "DelivApp",

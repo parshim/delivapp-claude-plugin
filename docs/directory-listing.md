@@ -9,7 +9,7 @@ credentials go only into the form's credentials field, never into this repositor
 | Field | Value |
 |---|---|
 | Name | DelivApp |
-| Plugin bundle | `parshim/delivapp-claude-plugin`, plugin `delivapp`, version 0.9.1 or later |
+| Plugin bundle | `parshim/delivapp-claude-plugin`, plugin `delivapp`, version 0.9.2 or later |
 | MCP server | `https://ai.delivapp.com/mcp` (HTTP, OAuth 2.1 with dynamic client registration, sign-in at `api.delivapp.com/auth`) |
 | Category | Productivity (as in `marketplace.json`). Business, if the form offers it |
 | Homepage | https://delivapp.com |
