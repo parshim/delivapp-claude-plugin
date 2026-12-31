@@ -9,7 +9,7 @@ credentials go only into the form's credentials field, never into this repositor
 | Field | Value |
 |---|---|
 | Name | DelivApp |
-| Plugin bundle | `parshim/delivapp-claude-plugin`, plugin `delivapp`, version 0.9.4 or later |
+| Plugin bundle | `parshim/delivapp-claude-plugin`, plugin `delivapp`, version 0.9.5 or later |
 | MCP server | `https://ai.delivapp.com/mcp` (HTTP, OAuth 2.1 with dynamic client registration, sign-in at `api.delivapp.com/auth`) |
 | Category | Productivity (as in `marketplace.json`). Business, if the form offers it |
 | Homepage | https://delivapp.com |
@@ -66,7 +66,7 @@ credentials go only into the form's credentials field, never into this repositor
 **TO CONFIRM** the wording and the plan names:
 
 > The plugin is free. It works with a DelivApp account, and DelivApp is a paid service: a new account is activated
-> by choosing a plan on the Billing page. The website tools need a plan that includes the Site Builder. See
+> by choosing a plan on the Billing page. Every plan includes the Site Builder, which DelivApp switches on for each site. See
 > https://delivapp.com for plans.
 
 ## Countries and languages

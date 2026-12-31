@@ -27,7 +27,7 @@ What Claude may see and change is what your DelivApp user may: the same roles as
 decides which users may connect an AI assistant.
 
 The website is edited by the account owner's role, with the access "AI: website" allowed for the user. Its Site
-Builder is switched on for the site by DelivApp (on a plan account, a plan that includes the website).
+Builder is switched on for the site by DelivApp; every plan includes it.
 
 ## More than one account
 
